@@ -1277,11 +1277,13 @@ class RepositoryTest(DataDirCase):
         self.assertEqual(example["schedule"], config.DEFAULTS["schedule"])
         self.assertIs(example["schedule"]["enabled"], False)
         self.assertEqual(example["schedule"]["sources"], "free")
-        # Whatever else is changed in them has to be changed here as well, by someone who has looked at every value
-        for name, known in (("config.example.json", "82cbc2fac7fbb065b3d047efefd1fe36fa05b1564f138c0ceacfa298027fe906"),
+        # Whatever else is changed in them has to be changed here as well, by someone who has looked at every value (all
+        # but the version of Listlark, which has a test of its own and changes with every release)
+        for name, known in (("config.example.json", "72a4533d6784084d602ca9d2288a667311f3fb1c8942f66456c662950d5f2a5b"),
                             ("secrets.example.json",
                              "125216e69a03f0a49935c166deb303b29baff755245b400554d6c6e8c119c9fd")):
-            content = json.loads((self.ROOT / name).read_text("utf-8"))
+            written = (self.ROOT / name).read_text("utf-8")
+            content = json.loads(written.replace(f"Listlark/{listlark.__version__} ", "Listlark/VERSION "))
             canonical = json.dumps(content, sort_keys=True, ensure_ascii=False).encode("utf-8")
             self.assertEqual(hashlib.sha256(canonical).hexdigest(), known, f"{name} has changed: check that every "
                              "value in it is an invented one, and then put its new fingerprint in this test")

@@ -13,5 +13,6 @@
   enabledManagers: ["github-actions"],
   minimumReleaseAge: "7 days", // time for a bad version to be found out
   labels: ["dependencies"],
-  packageRules: [{ matchManagers: ["github-actions"], groupName: "GitHub Actions" }],
+  // All of them in one pull request, also when some of the versions are big ones
+  packageRules: [{ matchManagers: ["github-actions"], groupName: "GitHub Actions", separateMajorMinor: false }],
 }
