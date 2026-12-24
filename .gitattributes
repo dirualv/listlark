@@ -1,0 +1,4 @@
+# Line endings: the same in every checkout, however git is set up on each computer…
+* text=auto eol=lf
+# … but in the launcher for Windows, kept byte by byte as it is (CRLF: without them it may not find its labels)
+*.bat -text

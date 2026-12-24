@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# CodeRabbit reviews the pull requests of this repository. Only what differs from its defaults is set here, plus what
+# a reviewer has to know about Listlark.
+
+language: en-US
+
+reviews:
+  profile: chill
+  sequence_diagrams: false
+  suggested_reviewers: false
+  in_progress_fortune: false
+  auto_review:
+    enabled: true
+    drafts: false
+  pre_merge_checks:
+    # Names and tests explain most functions here: a share of docstrings to reach would only add noise
+    docstrings:
+      mode: "off"
+
+  path_instructions:
+    - path: "**"
+      instructions: |
+        Listlark runs on the user's own computer and keeps their job search private. Flag anything that could send,
+        log or commit personal data, keys or passwords. Settings, secrets and user data live in the per-user data
+        folder, never in the repository.
+        It must work on macOS, Windows and Linux, and needs nothing installed besides Python: `pypdf` and
+        `anthropic` are optional. Flag any other package, and any build step for the page.
+
+    - path: "listlark/**/*.py"
+      instructions: |
+        Standard library only, apart from the two optional packages. Public web pages are downloaded through
+        `listlark/http.py`, which refuses addresses of this computer and of the local network: flag code that
+        downloads an address found in a posting or a mail in any other way. (The one exception, in
+        `listlark/sources/email_alerts.py`, asks a single fixed host where a link leads and does not follow it.)
+        Text from postings, mails and AI answers is untrusted.
+
+    - path: "listlark/server/**"
+      instructions: |
+        The server listens on 127.0.0.1 only and sends no CORS headers. Every request must pass the checks of
+        `listlark/server/security.py`, and one that changes or starts something needs the `X-Listlark-Request`
+        header. Flag anything that weakens this.
+
+    - path: "web/js/**/*.js"
+      instructions: |
+        Plain JavaScript modules, with no framework and no build step. Markup is written with the `html` template of
+        `web/js/html.js` and put in the page with its `render`. Flag `innerHTML` anywhere else, and `raw()` used on
+        text that comes from outside the app.
+        Text the user reads belongs in the catalogues of `web/js/i18n`, not in the code.
+        Some saved data has keys in Spanish (`empresa`, `puesto`, `estado`): that is the stored format, leave it.
+
+    - path: "web/js/i18n/*.js"
+      instructions: |
+        English, German and Spanish must have the same keys and the same placeholders. If a change touches one
+        language only, ask about the other two.
+
+    - path: "tests/**"
+      instructions: |
+        Tests must not use the network, the user's real data folder, or real services. People, companies, addresses
+        and keys must be invented: flag any that look real. Spanish and German text in the samples is on purpose.
+
+chat:
+  art: false

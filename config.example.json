@@ -1,0 +1,119 @@
+{
+  "server": {
+    "port": 8765,
+    "idle_shutdown_minutes": 15
+  },
+  "http": {
+    "user_agent": "Listlark/0.1.0 (personal job-search organizer)",
+    "accept_language": "en"
+  },
+  "profile": {
+    "fields": [
+      {"label": "Full name", "value": "Alex Example"},
+      {"label": "E-mail", "value": "alex@example.com"},
+      {"label": "Phone", "value": "+00 000 000 000"},
+      {"label": "Website", "value": "https://example.com/", "display": "example.com"}
+    ],
+    "cv": {"file": "cv.pdf", "name": "Alex_Example_CV.pdf"}
+  },
+  "search": {
+    "max_age_hours": 168,
+    "max_roles": 15,
+    "role_synonyms": {
+      "marketing manager": ["Head of Marketing", "Marketing Lead"]
+    },
+    "role_spellings": {
+      "ecommerce": ["e-commerce"],
+      "cmo": ["chief marketing officer"]
+    },
+    "excluded_companies": [
+      {"name": "Example Aggregator", "reason": "Reposts jobs from other companies"}
+    ],
+    "location": null,
+    "location_choices": null,
+    "location_custom_backup": null,
+    "min_salary": null,
+    "without_salary": "show"
+  },
+  "sources": {
+    "boards": {"enabled": true, "user_agent": null},
+    "google_apify": {
+      "enabled": false,
+      "sites": ["jobs.ashbyhq.com", "boards.greenhouse.io", "job-boards.greenhouse.io", "jobs.lever.co",
+                "apply.workable.com", "ats.rippling.com", "jobs.personio.com", "wellfound.com/jobs"],
+      "location_terms": "",
+      "country_code": "",
+      "language_code": "",
+      "pages": 2
+    },
+    "linkedin_apify": {"enabled": false, "location": "", "fetch_logos": true},
+    "email_alerts": {"enabled": false, "host": "imap.gmail.com", "port": 993}
+  },
+  "schedule": {
+    "enabled": false,
+    "times": ["08:00"],
+    "days": "every_day",
+    "sources": "free",
+    "apify_monthly_cap": 4.5,
+    "notify": true,
+    "notify_min_fit": 70
+  },
+  "replies": {
+    "enabled": false,
+    "mailboxes": ["alerts"],
+    "host": "",
+    "port": 993,
+    "max_per_check": 20,
+    "days_back": 60
+  },
+  "reader": {
+    "auto_logo_recovery": false
+  },
+  "scoring": {
+    "enabled": false,
+    "locale": null,
+    "meters": {
+      "fit": {"visible": true},
+      "reputation": {"enabled": true, "visible": true, "with_paid_engines": false},
+      "salary": {"enabled": true, "visible": true, "with_paid_engines": false}
+    },
+    "criteria": [
+      {
+        "id": "work_life_balance",
+        "name": "Work–life balance",
+        "description": "What the posting says about reasonable hours, flexibility, shifts, on-call duty and travel.",
+        "enabled": false,
+        "visible": true,
+        "template": "work_life_balance"
+      }
+    ]
+  },
+  "ai": {
+    "engine": null,
+    "models": {"anthropic": "claude-opus-5-5"},
+    "base_url": null,
+    "language": null,
+    "max_cost_per_batch": 2.0,
+    "max_items_per_batch": 100,
+    "prices": null
+  },
+  "ui": {
+    "english_only_default": false,
+    "default_roles": [],
+    "default_job_sites": [
+      {"name": "Example Jobs", "url": "https://jobs.example.com/"}
+    ],
+    "default_phrases": [],
+    "location_summary": "",
+    "location_no_fit": "",
+    "location_placeholder": "Lisbon, Porto…",
+    "home_country_pattern": "portugal",
+    "place_aliases": [["^Lisboa$", "Lisbon", "i"], ["^Oporto$", "Porto", "i"]],
+    "place_labels": {"Portugal": "all of Portugal"}
+  },
+  "extensions": [],
+  "setup": {
+    "completed_at": null,
+    "autostart_offered": false
+  }
+}

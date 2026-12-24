@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Listlark</title>
+<link rel="icon" href="/icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<!-- What lets a browser install Listlark as an app with a window of its own (see js/appwindow.js). The colour is the
+     one of that window's title bar: js/theme.js keeps it like the page's. -->
+<link rel="manifest" href="/app.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#f0f1f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a101d" media="(prefers-color-scheme: dark)">
+<!-- What the page starts with (everything it had saved) is written here by the server. It comes before anything
+     else so the theme can be set before the first paint; the page itself has no text: every word is put in by
+     js/i18n.js from the attributes data-i18n (the text), data-i18n-title, data-i18n-label and data-i18n-placeholder. -->
+<!--LISTLARK:BOOT-->
+<script src="/js/early.js"></script>
+<link rel="stylesheet" href="/app.css">
+<link rel="modulepreload" href="/js/main.js">
+<link rel="modulepreload" href="/js/boot.js">
+<link rel="modulepreload" href="/js/i18n.js">
+<link rel="modulepreload" href="/js/i18n/de.js">
+<link rel="modulepreload" href="/js/i18n/en.js">
+<link rel="modulepreload" href="/js/i18n/es.js">
+<link rel="modulepreload" href="/js/html.js">
+<link rel="modulepreload" href="/js/dates.js">
+<link rel="modulepreload" href="/js/format.js">
+<link rel="modulepreload" href="/js/model.js">
+<link rel="modulepreload" href="/js/nextstep.js">
+<link rel="modulepreload" href="/js/calendar.js">
+<link rel="modulepreload" href="/js/autosync.js">
+<link rel="modulepreload" href="/js/stats.js">
+<link rel="modulepreload" href="/js/store.js">
+<link rel="modulepreload" href="/js/state.js">
+<link rel="modulepreload" href="/js/errors.js">
+<link rel="modulepreload" href="/js/postings.js">
+<link rel="modulepreload" href="/js/api.js">
+<link rel="modulepreload" href="/js/feed.js">
+<link rel="modulepreload" href="/js/ui.js">
+<link rel="modulepreload" href="/js/press.js">
+<link rel="modulepreload" href="/js/parts.js">
+<link rel="modulepreload" href="/js/shortcuts.js">
+<link rel="modulepreload" href="/js/theme.js">
+<link rel="modulepreload" href="/js/charts.js">
+<link rel="modulepreload" href="/js/extensions.js">
+<link rel="modulepreload" href="/js/phrases.js">
+<link rel="modulepreload" href="/js/views/summary.js">
+<link rel="modulepreload" href="/js/views/phrasecard.js">
+<link rel="modulepreload" href="/js/views/sitescard.js">
+<link rel="modulepreload" href="/js/jobsites.js">
+<link rel="modulepreload" href="/js/dashboard.js">
+<link rel="modulepreload" href="/js/views/dashedit.js">
+<link rel="modulepreload" href="/js/views/offers.js">
+<link rel="modulepreload" href="/js/views/applications.js">
+<link rel="modulepreload" href="/js/views/statistics.js">
+<link rel="modulepreload" href="/js/views/settings.js">
+<link rel="modulepreload" href="/js/views/welcome.js">
+<link rel="modulepreload" href="/js/guide.js">
+<link rel="modulepreload" href="/js/appwindow.js">
+<link rel="modulepreload" href="/js/views/guide.js">
+<link rel="modulepreload" href="/js/salaryfilter.js">
+<link rel="modulepreload" href="/js/settingsmodel.js">
+<link rel="modulepreload" href="/js/serversettings.js">
+<link rel="modulepreload" href="/js/views/applicationdialog.js">
+<link rel="modulepreload" href="/js/settings/profile.js">
+<link rel="modulepreload" href="/js/settings/roles.js">
+<link rel="modulepreload" href="/js/settings/location.js">
+<link rel="modulepreload" href="/js/settings/search.js">
+<link rel="modulepreload" href="/js/settings/connections.js">
+<link rel="modulepreload" href="/js/ai.js">
+<link rel="modulepreload" href="/js/settings/shared.js">
+<link rel="modulepreload" href="/js/settings/engine.js">
+<link rel="modulepreload" href="/js/settings/curriculum.js">
+<link rel="modulepreload" href="/js/settings/searches.js">
+<link rel="modulepreload" href="/js/settings/meters.js">
+<link rel="modulepreload" href="/js/replies.js">
+<link rel="modulepreload" href="/js/replywatch.js">
+<link rel="modulepreload" href="/js/settings/replies.js">
+<link rel="modulepreload" href="/js/settings/schedule.js">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.800"/><path d="M10.5 5.8L10.7 3.4L13.3 3.4L13.5 5.8L15.3 6.5L17.2 5.0L19.0 6.8L17.5 8.7L18.2 10.5L20.6 10.7L20.6 13.3L18.2 13.5L17.5 15.3L19.0 17.2L17.2 19.0L15.3 17.5L13.5 18.2L13.3 20.6L10.7 20.6L10.5 18.2L8.7 17.5L6.8 19.0L5.0 17.2L6.5 15.3L5.8 13.5L3.4 13.3L3.4 10.7L5.8 10.5L6.5 8.7L5.0 6.8L6.8 5.0L8.7 6.5Z"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 0 1-13.200 4.900M4.500 12a7.500 7.500 0 0 1 13.200-4.900"/><path d="M18 3.500v4h-4M6 20.500v-4h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.800"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M7 4.500h10a1 1 0 0 1 1 1V20l-6-4-6 4V5.500a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.500 3.500 3.500 10.400l6.700 2.900 2.900 6.700z"/><path d="m10.200 13.300 4.300-4.300"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5.500h14A1.500 1.500 0 0 1 20.500 7v8a1.500 1.500 0 0 1-1.500 1.500h-7l-4.500 3.500v-3.500H5A1.500 1.500 0 0 1 3.500 15V7A1.500 1.500 0 0 1 5 5.500z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.400 4.900 5.400.800-3.900 3.800.900 5.400L12 16.300l-4.800 2.600.900-5.400-3.900-3.800 5.400-.800z"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m6.500 6.500 11 11"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.500v13M5.500 12h13"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 8.500h7a4.500 4.500 0 0 1 0 9H9"/><path d="m11 5.500-3 3 3 3"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M9 6.500h8.500V15M17.500 6.500 6.500 17.500"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6.500 9.500 5.500 5.500 5.500-5.500"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.500 12.500 4.500 4.500 8.500-9.500"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="2.200"/><circle cx="9" cy="11" r="2"/><path d="M6.200 15.700c.5-1.400 1.600-2 2.800-2s2.300.6 2.800 2M14.500 10.200H18M14.500 13.500H18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11" height="11" rx="2"/><path d="M15.500 8.500V6.500a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7.500h8.500M17.500 7.500H20M4 16.500h2.500M11.500 16.500H20"/><circle cx="15" cy="7.500" r="2.300"/><circle cx="9" cy="16.500" r="2.300"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="m4 7.500 8 6 8-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="18" cy="12" r=".8"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4.500v10.500M7.500 10.500 12 15l4.500-4.500M5.500 19.500h13"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4.500M7.500 9 12 4.500 16.500 9M5.500 19.500h13"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m6.500 14.500 5.500-5.500 5.500 5.500"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.500 6.500-5.500 5.500 5.500 5.500"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.500 6.500 5.500 5.500-5.500 5.500"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M5 19l.900-4.100L15.600 5.200a1.700 1.700 0 0 1 2.400 0l.800.800a1.700 1.700 0 0 1 0 2.400L9.100 18.100z"/><path d="m13.700 7.100 3.200 3.200"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="14" rx="2.200"/><path d="M3.500 9.500h17M6.500 7.300h.010M9 7.300h.010"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4.500 11 12 4.500l7.500 6.500"/><path d="M6.500 9.500V19.500h11V9.500"/><path d="M10 19.500v-5h4v5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="14.500" rx="2.500"/><path d="M4 10.500h16M8.500 3.500v4M15.500 3.500v4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.800v5"/><circle cx="12" cy="16.200" r=".6"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13.500 6.300 6.400A1.500 1.500 0 0 1 7.700 5.500h8.600a1.500 1.500 0 0 1 1.400.900L20 13.500V18a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18z"/><path d="M4 13.500h4.300l1.200 2.200h5l1.200-2.200H20"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10.500 4.500c.6 3.700 2 5.100 5.700 5.700-3.700.6-5.100 2-5.700 5.700-.6-3.700-2-5.100-5.700-5.700 3.700-.6 5.100-2 5.700-5.700z"/><path d="M17.500 14.500v5M15 17h5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.900 5.700A9.600 9.600 0 0 1 12 5.500C18 5.500 21.500 12 21.500 12a17 17 0 0 1-2.600 3.400M6.300 7.300C3.900 9 2.500 12 2.500 12S6 18.500 12 18.500a9 9 0 0 0 4.200-1"/><path d="M10 10a2.800 2.800 0 0 0 4 4"/><path d="m4 4 16 16"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r=".8"/><circle cx="15" cy="6" r=".8"/><circle cx="9" cy="12" r=".8"/><circle cx="15" cy="12" r=".8"/><circle cx="9" cy="18" r=".8"/><circle cx="15" cy="18" r=".8"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3.500" y="4.500" width="17" height="15" rx="3"/><path d="M3.500 9.500h17M11 9.500v10"/></symbol>
+    <symbol id="i-apify" viewBox="0 0 1080 1080"><g stroke="none"><path fill="#246DFF" d="M607.859 78.222H987.785C995.513 78.222 1001.78 84.487 1001.78 92.215V672.834C1001.78 686.742 983.69 692.134 976.075 680.496L596.15 99.877C590.06 90.57 596.737 78.222 607.859 78.222Z"/><path fill="#20A34E" d="M472.141 78.222H92.215C84.487 78.222 78.222 84.487 78.222 92.215V672.834C78.222 686.742 96.309 692.134 103.924 680.496L483.85 99.877C489.94 90.57 483.263 78.222 472.141 78.222Z"/><path fill="#F86606" d="M533.491 543.086L101.895 977.927C93.13 986.758 99.385 1001.78 111.826 1001.78H968.529C980.919 1001.78 987.197 986.863 978.535 978.003L553.429 543.161C547.969 537.576 538.993 537.542 533.491 543.086Z"/></g></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M9.500 9.700a2.500 2.500 0 1 1 3.700 2.200c-.800.450-1.200.950-1.200 1.800"/><circle cx="12" cy="16.400" r=".6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.500 7.500a2 2 0 0 1 2-2h3.700l2 2.200h7.300a2 2 0 0 1 2 2v7.800a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="#summary" data-i18n-label="nav.home"><svg width="148" height="30" viewBox="0 0 890 180" fill="var(--logo-1)" aria-hidden="true">
+      <path fill="var(--logo-2)" d="M205 28L247.4 47.1C250.3 48.4 250.5 51.8 247.7 53.3L211 73Z"/>
+      <path fill-rule="evenodd" d="M217 54C217 123.8 176.95 174 124.3 174C94 174 71.8 158.7 57.8 137.5H23.7A12.5 12.5 0 0 1 23.7 112.5H53C85.9 112.5 105.3 101.4 117.1 85.5C118.1 84.2 117.1 83.4 115.8 84.3C99.4 95.7 79.9 100 52 100H12.5A12.5 12.5 0 0 1 12.5 75H73C93.5 75 103 66.8 112.8 46.7C126.4 18.7 148.2 6 172 6C198.9 6 217 26 217 54ZM182.8 33A12.7 12.7 0 1 0 182.8 58.4A12.7 12.7 0 1 0 182.8 33Z"/>
+      <g transform="translate(24)">
+        <path d="M287 34H300Q305 34 305 39V131Q305 133 307 133H351Q356 133 356 138V148Q356 153 351 153H287Q282 153 282 148V39Q282 34 287 34Z"/>
+        <circle cx="380.25" cy="38" r="13.6"/>
+        <rect x="369" y="63" width="22.5" height="90" rx="4.6"/>
+        <path d="M442.9 61C455.1 61 466.6 64.8 474.3 70.7C477 72.8 477.1 75 475.4 77.7L470.8 84.9C469 87.6 466.8 87.8 464 86.1C457 81.9 449.4 79.1 442.4 79.1C434.8 79.1 429.9 82.4 429.9 87.6C429.9 93.4 435.9 95.7 448.9 98.8C468.6 103.5 479 110.6 479 126.3C479 143.9 464.3 155 442.2 155C428.8 155 415.7 150.7 406.5 143.5C404.2 141.7 403.9 139.3 405.5 136.8L410.5 129.5C412.2 127 414.5 126.6 417.1 128.3C425.6 133.9 434 136.8 442.7 136.8C451.7 136.8 456.9 133.3 456.9 127.9C456.9 122.2 451 119.5 437.9 116.3C418.1 111.5 407.9 104.7 407.9 89C407.9 72.6 422.4 61 442.9 61Z"/>
+        <path d="M503.6 42.8L516.5 40.3C520 39.6 522 41.3 522 44.7V61.5Q522 63 523.5 63H543.8Q548.5 63 548.5 67.7V77.7Q548.5 82.4 543.8 82.4H523.5Q522 82.4 522 83.9V122.3C522 131.4 526.3 135.3 534.5 135.3C537.5 135.3 540.7 134.7 543.8 133.9C547 133 548.9 134.2 549.5 137.4L551.1 146.2C551.6 148.9 550.2 150.9 547.8 151.9C543.1 153.9 537.4 155 530.1 155C509 155 499.5 145.1 499.5 124.3V83.9Q499.5 82.4 498 82.4H490.4Q485.8 82.4 485.8 77.7V67.7Q485.8 63 490.4 63H498Q499.5 63 499.5 61.5V48.2Q499.5 43.8 503.6 42.8Z"/>
+        <path d="M569.2 26H582.3Q587 26 587 30.7V123.7C587 132 589.7 135 597.5 135Q602 135 602 139.6V149Q602 153.3 598 154C596.3 154.4 594.4 154.6 592 154.6C573.3 154.6 564.5 146 564.5 126.5V30.7Q564.5 26 569.2 26Z"/>
+        <path fill-rule="evenodd" d="M654.2 61C681 61 695 74.4 695 99.3V148.3Q695 153 690.3 153H678.6Q673.9 153 673.9 148.3V142.6C667.9 150.3 657.9 155 645.5 155C625.8 155 612.5 143.8 612.5 126.5C612.5 107.3 628.2 96.9 652.5 96.9C659.6 96.9 666.1 97.4 672.9 98.9V97.1C672.9 85.7 665.2 79.9 652.9 79.9C644.2 79.9 636.7 82.2 629.3 86C626.3 87.5 624.3 86.8 622.7 84L618.8 76.4C617.3 73.7 618 71.4 620.7 69.8C630.5 64.1 641 61 654.2 61ZM673.1 113.8C667.2 112.6 660.7 111.7 654.5 111.7C641.3 111.7 634.4 116.4 634.4 125.1C634.4 132.9 640.6 137.6 650.2 137.6C662.7 137.6 673.1 129.7 673.1 118.5Z"/>
+        <path d="M717.7 63H729.9Q734.6 63 734.6 67.7V79.4C740.6 67.9 750.6 61.3 762.8 61.3C766.4 61.3 768.1 63.1 768.1 66.3V79.5C768.1 82.5 766.2 84.3 763.1 84.3C744.7 84.3 735.5 94 735.5 112.8V148.3Q735.5 153 730.8 153H717.7Q713 153 713 148.3V67.7Q713 63 717.7 63Z"/>
+        <path d="M786.2 26H799.3Q804 26 804 30.7V96.5L836.2 66.2Q839.8 63 844 63H860C864 63 865.3 66.6 862.1 69.8L830.4 101.8L864.5 146.5C867 149.7 865.4 153 861.5 153H845.5C842.1 153 839.7 151.9 837.6 149.1L815.3 116.5L804 127.2V148.3Q804 153 799.3 153H786.2Q781.5 153 781.5 148.3V30.7Q781.5 26 786.2 26Z"/>
+      </g>
+    </svg></a>
+    <nav class="tabs" data-i18n-label="nav.label">
+      <a href="#summary" data-view="summary" data-i18n-title="nav.summary.title"><span data-i18n="nav.summary"></span></a>
+      <a href="#offers" data-view="offers" data-i18n-title="nav.offers.title"><span data-i18n="nav.offers"></span><span class="n" id="offers-count"></span></a>
+      <a href="#applications" data-view="applications" data-i18n-title="nav.applications.title"><span data-i18n="nav.applications"></span></a>
+      <a href="#statistics" data-view="statistics" data-i18n-title="nav.statistics.title"><span data-i18n="nav.statistics"></span></a>
+    </nav>
+    <div class="side">
+      <a class="ib" id="btn-guide" href="#guide" data-i18n-title="guide.button.title" data-i18n-label="guide.page"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg></a>
+      <button class="ib" id="btn-profile" data-pop="pop-profile" aria-haspopup="dialog" aria-expanded="false" data-i18n-title="profile.button.title" data-i18n-label="profile.title"><svg class="i" aria-hidden="true"><use href="#i-id"/></svg></button>
+      <a class="ib" id="btn-settings" href="#settings" data-i18n-title="settings.button.title" data-i18n-label="settings.title"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></a>
+      <button class="ib" id="btn-theme" data-i18n-title="theme.toggle" data-i18n-label="theme.toggle"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ===== Summary ===== -->
+  <section class="view" id="view-summary" hidden>
+    <div class="head"><div><h1 id="sum-greeting"></h1><p id="sum-sub"></p></div>
+      <div class="right"><button type="button" class="ib dash-calm" data-dash="edit" data-i18n-title="summary.edit.title"><svg class="i" aria-hidden="true"><use href="#i-layout"/></svg><span class="sr-only" data-i18n="summary.edit"></span></button>
+        <button type="button" class="btn quiet dash-busy" data-dash="restore" id="sum-edit-restore" data-i18n-title="summary.edit.restore.title"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg><span data-i18n="summary.edit.restore"></span></button>
+        <button type="button" class="btn primary dash-busy" data-dash="done"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="summary.edit.done"></span></button>
+        <button class="ib js-sync dash-calm" data-i18n-title="sync.title"><svg class="i" aria-hidden="true"><use href="#i-sync"/></svg><span class="js-sync-ring sync-ring" aria-hidden="true"></span><span class="js-sync-label sr-only" data-i18n="sync.button"></span></button>
+        <button class="btn primary js-new dash-calm" data-i18n-title="apps.new.title"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="apps.new"></span></button></div></div>
+    <!-- The edit mode of Summary (views/dashedit.js): what it is for, while it is on -->
+    <p class="dash-hint dash-busy" data-i18n="summary.edit.hint"></p>
+    <!-- Every block in its own wrapper ("data-widget"), which views/dashedit.js shows, hides and puts in its place -->
+    <div class="dw" data-widget="figures"><div class="stats-row" id="sum-kpis"></div></div>
+    <div class="dash" id="sum-dash">
+      <div class="stack" id="sum-col-0">
+        <!-- The offers to review: views/offers.js fills the link and the list -->
+        <div class="dw" data-widget="offers"><div class="card"><div class="card-h"><h2 data-i18n="summary.offers.title"></h2><a class="link" href="#offers" id="sum-offers-link"></a></div><div class="list offers compact" id="sum-offers"></div></div></div>
+        <!-- The job sites where offers are looked for, to open one or all of them: views/sitescard.js fills it -->
+        <div class="dw" data-widget="sites"><section class="card" id="sum-sites" data-i18n-label="sites.title"></section></div>
+        <!-- The applications, the most recent or the ones that have gone longest without news: views/summary.js fills it -->
+        <div class="dw" data-widget="waiting"><div class="card"><div class="card-h"><h2 data-i18n="summary.apps.title"></h2><div class="seg" id="sum-apps-view" role="group" data-i18n-label="summary.apps.view"><button type="button" data-view="recent" data-i18n="summary.apps.recent"></button><button type="button" data-view="waiting" data-i18n="summary.waiting.title"></button></div><p id="sum-apps-sub"></p><a class="link" href="#applications" data-i18n="summary.apps.link"></a></div><div class="list news" id="sum-apps" role="list"></div></div></div>
+      </div>
+      <div class="stack" id="sum-col-1">
+        <!-- The user's phrases, one at a time, and the list to change them in place: views/phrasecard.js fills it -->
+        <div class="dw" data-widget="phrases"><section class="card ph" id="sum-phrases" data-i18n-label="phrases.title"></section></div>
+        <!-- The next steps of the applications: views/summary.js fills it -->
+        <div class="dw" data-widget="next"><div class="card"><div class="card-h"><h2 data-i18n="summary.next.title"></h2><p id="sum-next-sub"></p><button type="button" class="link" id="sum-next-ics" hidden><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="summary.next.ics"></span></button></div><div class="list next" id="sum-next" role="list"></div></div></div>
+        <div class="dw" data-widget="activity"><div class="card"><div class="card-h"><h2 data-i18n="chart.activity.title"></h2><p data-i18n="summary.activity.sub"></p></div><div class="pad" id="sum-calendar"></div></div></div>
+        <div class="dw" data-widget="funnel"><div class="card"><div class="card-h"><h2 data-i18n="chart.funnel.title"></h2><p data-i18n="summary.funnel.sub"></p></div><div class="pad" id="sum-funnel"></div></div></div>
+        <div class="dw" data-widget="weekly"><div class="card"><div class="card-h"><h2 data-i18n="chart.weekly.title"></h2><p id="sum-weekly-sub"></p><a class="link" href="#statistics" data-i18n="summary.weekly.link"></a></div><div class="pad plot" id="sum-weekly"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Offers: views/offers.js owns everything inside the card ===== -->
+  <section class="view" id="view-offers" hidden>
+    <div class="head"><div><h1 id="offers-title"></h1><p id="offers-sub"></p></div>
+      <div class="right"><span class="credit" id="offers-credit" hidden></span><button class="btn primary js-sync" data-i18n-title="sync.title"><svg class="i" aria-hidden="true"><use href="#i-sync"/></svg><span class="js-sync-label" data-i18n="sync.button"></span></button></div></div>
+    <div class="card" id="offers-card"></div>
+  </section>
+
+  <!-- ===== Applications ===== -->
+  <section class="view" id="view-applications" hidden>
+    <div class="head"><div><h1 data-i18n="apps.title"></h1><p id="apps-sub"></p></div>
+      <div class="right"><button class="btn primary js-new" data-i18n-title="apps.new.title"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="apps.new"></span></button></div></div>
+    <div class="card">
+      <div class="tools">
+        <div class="chips" id="apps-chips" role="group" data-i18n-label="apps.filter.label"></div>
+        <div class="right"><label class="field"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="apps-search" type="search" data-i18n-placeholder="apps.search.placeholder" data-i18n-label="apps.search.label" autocomplete="off"><kbd>/</kbd></label>
+          <label class="selw"><select id="apps-sort" data-i18n-label="apps.sort.label"><option value="recent" data-i18n="apps.sort.recent"></option><option value="waiting" data-i18n="apps.sort.waiting"></option><option value="next" data-i18n="apps.sort.next"></option><option value="status" data-i18n="apps.sort.status"></option><option value="company" data-i18n="apps.sort.company"></option></select><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></label></div>
+      </div>
+      <div class="list apps" id="apps-list" role="list"></div>
+    </div>
+  </section>
+
+  <!-- ===== Statistics ===== -->
+  <section class="view stats" id="view-statistics" hidden>
+    <div class="head"><div><h1 data-i18n="stats.title"></h1><p id="stats-sub"></p></div>
+      <div class="right"><div class="seg" id="stats-mode" role="group" data-i18n-label="stats.mode.label" style="margin:0;background:var(--pill)"><button class="on" data-mode="charts" aria-pressed="true" data-i18n="stats.mode.charts"></button><button data-mode="tables" aria-pressed="false" data-i18n="stats.mode.tables"></button></div></div></div>
+    <div class="stats-row five" id="stats-kpis"></div>
+    <div class="card" id="stats-empty" hidden><div class="empty"><b data-i18n="stats.empty.title"></b><span data-i18n="stats.empty.text"></span></div></div>
+    <div id="stats-charts">
+      <div class="grid2" style="margin-top:0">
+        <div class="card"><div class="card-h"><h2 data-i18n="chart.weekly.title"></h2><p id="stats-weekly-sub"></p></div><div class="pad"><div class="plot gview" id="stats-weekly"></div><div class="tview" id="stats-weekly-table"></div></div></div>
+        <div class="card"><div class="card-h"><h2 data-i18n="chart.funnel.title"></h2><p data-i18n="stats.funnel.sub"></p></div><div class="pad"><div class="gview" id="stats-funnel"></div><div class="tview" id="stats-funnel-table"></div></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="card-h"><h2 data-i18n="chart.activity.title"></h2><p data-i18n="stats.activity.sub"></p></div><div class="pad"><div class="gview" id="stats-calendar"></div><div class="tview" id="stats-calendar-table"></div></div></div>
+        <div class="card"><div class="card-h"><h2 data-i18n="chart.sources.title"></h2><p data-i18n="stats.sources.sub"></p></div><div class="pad"><div class="gview" id="stats-sources"></div><div class="tview" id="stats-sources-table"></div></div></div>
+      </div>
+    </div>
+    <!-- What private extensions add to the page goes here (see js/extensions.js) -->
+    <div class="ext-slot" id="ext-panels"></div>
+  </section>
+
+  <!-- ===== Settings: views/settings.js writes the navigation and the group in sight, with its widgets ===== -->
+  <section class="view" id="view-settings" hidden>
+    <div class="head"><div><h1 data-i18n="settings.title"></h1><p data-i18n="settings.sub"></p></div></div>
+    <div class="set-page" id="settings-body"></div>
+  </section>
+
+  <!-- ===== The setup guide: views/guide.js writes its steps and the one in sight ===== -->
+  <section class="view" id="view-guide" hidden>
+    <div class="head"><div><h1 data-i18n="guide.title"></h1><p id="guide-sub"></p></div></div>
+    <div class="guide" id="guide-body"></div>
+  </section>
+
+  <!-- ===== The welcome guide, the first time: views/welcome.js writes each step ===== -->
+  <section class="view" id="view-welcome" hidden>
+    <div class="wz" id="welcome-body"></div>
+  </section>
+</main>
+
+<!-- menus -->
+<div class="pop" id="pop-profile" hidden role="dialog" tabindex="-1" data-i18n-label="profile.title" style="width:340px"></div>
+<div class="pop" id="pop-shortcuts" hidden role="dialog" tabindex="-1" data-i18n-label="shortcuts.title" style="width:330px"></div>
+<div class="pop" id="pop-offer-filters" hidden role="dialog" tabindex="-1" data-i18n-label="offers.filters.title" style="width:340px"></div>
+
+<div class="toast" id="toast" hidden><span id="toast-text"></span><button type="button" id="toast-action" hidden></button><button type="button" id="toast-undo"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg><span data-i18n="undo.button"></span><kbd>Z</kbd></button><button type="button" class="x" id="toast-close" data-i18n-title="toast.close" data-i18n-label="toast.close.label"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<div class="sr-only" id="live" role="status" aria-live="polite"></div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<!-- a new application, or one being changed -->
+<dialog id="dlg-application" aria-labelledby="dlg-application-title">
+  <form method="dialog" id="form-application">
+    <div class="dlg-h"><span id="f-logo-shown" hidden></span><h2 id="dlg-application-title"></h2><button type="button" class="ib" data-close data-i18n-label="dialog.close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="form dlg-body">
+      <label class="full"><span data-i18n="app.link"></span><span class="link-row"><input class="in" id="f-link" name="link" data-i18n-placeholder="app.link.placeholder" autocomplete="off"><button type="button" class="btn" id="btn-read" data-i18n-title="app.read.title"><span data-i18n="app.read"></span></button></span></label>
+      <div class="full read-status" id="read-status" role="status" aria-live="polite" hidden></div>
+      <label><span data-i18n="app.company"></span><input class="in" id="f-company" name="company" required autocomplete="off"></label>
+      <label><span data-i18n="app.role"></span><input class="in" id="f-role" name="role" autocomplete="off"></label>
+      <div class="full group"><span id="f-status-label" data-i18n="app.status"></span><div class="pick" id="f-status" role="group" aria-labelledby="f-status-label"></div></div>
+      <!-- the next step: views/applicationdialog.js draws it -->
+      <div class="full nx" id="f-next" role="group" aria-labelledby="f-next-label"></div>
+      <label><span data-i18n="app.sent"></span><input class="in" id="f-sentDate" name="sentDate" type="date"></label>
+      <label><span data-i18n="app.source"></span><input class="in" id="f-source" name="source" list="sources" data-i18n-placeholder="app.source.placeholder" autocomplete="off"></label>
+      <label><span data-i18n="app.location"></span><input class="in" id="f-location" name="location" data-i18n-placeholder="app.location.placeholder" autocomplete="off"></label>
+      <label><span data-i18n="app.work_mode"></span><span class="selw"><select class="in" id="f-workMode" name="workMode"></select><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></span></label>
+      <label><span data-i18n="app.salary"></span><input class="in" id="f-salary" name="salary" data-i18n-placeholder="app.salary.placeholder" autocomplete="off"></label>
+      <label><span data-i18n="app.contact"></span><input class="in" id="f-contact" name="contact" data-i18n-placeholder="app.contact.placeholder" autocomplete="off"></label>
+      <label class="full"><span data-i18n="app.notes"></span><textarea class="in" id="f-notes" name="notes" data-i18n-placeholder="app.notes.placeholder"></textarea></label>
+      <input type="hidden" id="f-logo" name="logo">
+      <div class="full hist" id="f-history" hidden></div>
+    </div>
+    <div class="dlg-f"><button type="button" class="btn quiet danger" id="btn-delete" hidden data-i18n="app.delete"></button><span style="margin-right:auto"></span><button type="button" class="btn" data-close data-i18n="dialog.cancel"></button><button class="btn primary" id="btn-save" data-i18n="dialog.save"></button></div>
+  </form>
+</dialog>
+<datalist id="sources"></datalist>
+
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

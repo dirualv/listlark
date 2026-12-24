@@ -1,0 +1,17 @@
+{
+  "jobs": [
+    {"id": 4000001, "title": "Staff Nurse", "first_published": "2026-12-14T07:00:00-05:00",
+     "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/4000001"},
+    {"id": 4000002, "title": "Data Analyst, Payments", "first_published": "2026-12-14T07:00:00-05:00",
+     "absolute_url": "https://job-boards.eu.greenhouse.io/acme/jobs/4000002"},
+    {"id": 4000003, "title": "Staff Nurse", "first_published": "2026-12-13T07:00:00-05:00",
+     "absolute_url": "https://careers.acme.example/jobs?gh_jid=4000003"},
+    {"id": 4000004, "title": "Office Manager", "first_published": "2026-12-14T07:00:00-05:00",
+     "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/4000004"},
+    {"id": 4000005, "title": "Staff Nurse", "first_published": "2026-11-20T07:00:00-05:00",
+     "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/4000005"},
+    {"id": 4000006, "title": "Data Analyst", "first_published": null,
+     "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/4000006"}
+  ],
+  "meta": {"total": 6}
+}

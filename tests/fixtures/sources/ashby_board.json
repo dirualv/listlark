@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {"title": "Staff Nurse", "publishedAt": "2026-12-14T10:30:00.000+00:00", "isListed": true,
+     "jobUrl": "https://jobs.ashbyhq.com/acme/11111111-aaaa-bbbb-cccc-000000000001"},
+    {"title": "Senior Staff Nurse (Night shift)", "publishedAt": "2026-12-13T12:00:00.000+00:00",
+     "jobUrl": "https://jobs.ashbyhq.com/acme/11111111-aaaa-bbbb-cccc-000000000002/application?utm_source=board"},
+    {"title": "Accountant", "publishedAt": "2026-12-14T10:30:00.000+00:00",
+     "jobUrl": "https://jobs.ashbyhq.com/acme/11111111-aaaa-bbbb-cccc-000000000003"},
+    {"title": "Staff Nurse", "publishedAt": "2026-12-01T12:00:00.000+00:00",
+     "jobUrl": "https://jobs.ashbyhq.com/acme/11111111-aaaa-bbbb-cccc-000000000004"},
+    {"title": "Staff Nurse", "publishedAt": "2026-12-14T10:30:00.000+00:00", "isListed": false,
+     "jobUrl": "https://jobs.ashbyhq.com/acme/11111111-aaaa-bbbb-cccc-000000000005"},
+    {"title": "Data Analyst", "publishedAt": "2026-12-14T10:30:00.000+00:00",
+     "jobUrl": "https://careers.acme.example/openings/6"},
+    {"title": "Lead Data Analysts", "publishedAt": "2026-12-14",
+     "jobUrl": "https://jobs.ashbyhq.com/acme/11111111-AAAA-BBBB-CCCC-000000000007"}
+  ]
+}

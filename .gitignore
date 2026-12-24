@@ -1,0 +1,171 @@
+# Listlark keeps settings, secrets and user data in the per-user data folder, outside the repository.
+# These rules are a second line of defence, in case any of it, or anything else of the user, ends up in a checkout.
+
+# 1. Only what belongs to the repository is taken, by place and by kind. Anything else at the top of the checkout, and
+#    any other kind of file inside the folders of the app, is left out: a new place or kind has to be let in here on
+#    purpose. These lines must stay above every other rule.
+/*
+!/.gitignore
+!/.gitattributes
+!/.coderabbit.yaml
+!/.github/
+/.github/**
+!/.github/**/
+!/.github/**/*.yml
+!/README.md
+!/README.??.md
+!/LICENSE
+!/docs/
+/docs/**
+!/docs/images/
+!/docs/images/*.webp
+!/docs/images/*.gif
+!/docs/images/*.svg
+!/pyproject.toml
+!/config.example.json
+!/secrets.example.json
+!/Listlark.command
+!/Listlark.bat
+!/listlark.sh
+!/listlark/
+!/web/
+!/tests/
+/listlark/**
+!/listlark/**/
+!/listlark/**/*.py
+/web/**
+!/web/**/
+!/web/index.html
+!/web/**/*.css
+!/web/**/*.js
+!/web/app.webmanifest
+!/web/icons/icon-*.png
+!/web/icons/apple-touch-icon.png
+!/web/icons/favicon.svg
+!/web/icons/favicon.ico
+/tests/**
+!/tests/**/
+!/tests/**/*.py
+!/tests/js/**/*.js
+!/tests/fixtures/offers/*.html
+!/tests/fixtures/offers/*.json
+!/tests/fixtures/offers/*.xml
+!/tests/fixtures/sources/*.json
+
+# 2. What a data folder holds, wherever it is put (at the top of the checkout, or copied into a folder of any name
+#    inside it): these names are left out even where their kind of file is let in above.
+
+# Settings and secrets, and the copies people make of them by hand
+config.json
+config.json?*
+secrets.json
+secrets.json?*
+secrets*.json
+!/secrets.example.json
+*.local.json
+.env
+.env.*
+
+# What the app keeps: the offers found, what the page saves, its safety copies, the folder the AI engine runs in
+offers.json
+first_seen.json
+companies.json
+linkedin.json
+linkedin_dates.json
+logos.json
+replies.json
+descriptions.json
+profile.json
+assessments_v2.json
+reputation_v2.json
+ai_usage.json
+schedule.json
+store/
+backups/
+work/
+
+# The user's own prompts for the AI
+prompts/
+
+# What the user keeps in the files folder (a CV, in whatever format) and the private extensions (their code, and
+# their own settings next to it), wherever the data folder is put
+files/
+extensions/
+**/extensions/*/settings.json
+
+# A data folder at the top of the checkout
+/data/
+/files/
+/extensions/
+/logs/
+/app/
+
+# Logs (also the ones put aside when a log is full), mail alerts and documents such as a CV
+*.log
+*.log.*
+*.eml
+*.pdf
+*.docx
+*.doc
+*.odt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Editors, tools and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
+*.swp
+*.tmp
+
+# 3. Copies people make by hand, under names the rules above would let in because they have the kind of a file of
+#    the app: settings and secrets with another name, saved state, exports, a CV, leftovers of an editor
+config*.json
+!/config.example.json
+settings.json
+*[Ss][Ee][Cc][Rr][Ee][Tt]*.json
+!/secrets.example.json
+*[Cc]redential*.json
+*[Pp]assword*.json
+*[Tt]oken*.json
+*[Tt]oken*.txt
+offers?*.json
+first_seen?*.json
+companies?*.json
+linkedin?*.json
+logos?*.json
+replies?*.json
+descriptions?*.json
+profile?*.json
+assessments_v2?*.json
+reputation_v2?*.json
+ai_usage?*.json
+schedule?*.json
+tracking-*
+*export*.json
+*backup*.json
+*.example.json?*
+*.json.*
+*~
+.#*
+*.bak
+*.old
+*.orig
+*.rej
+._*
+* *
+[Cc][Vv].*
+[Cc][Vv][ _-]*
+*[ _-][Cc][Vv][ _.-]*

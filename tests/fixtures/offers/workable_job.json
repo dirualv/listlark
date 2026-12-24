@@ -1,0 +1,32 @@
+{
+ "shortcode": "A1B2C3D4E5",
+ "state": "published",
+ "title": "Staff Nurse",
+ "location": {
+  "city": "Porto",
+  "region": "Norte",
+  "country": "Portugal"
+ },
+ "locations": [
+  {
+   "city": "Porto",
+   "region": "Norte",
+   "country": "Portugal"
+  },
+  {
+   "city": null,
+   "region": "Bavaria",
+   "country": "Germany"
+  }
+ ],
+ "workplace": "on_site",
+ "published": "2026-12-13T00:00:00.000Z",
+ "salary": {
+  "salary_from": 30000,
+  "salary_to": 38000,
+  "salary_currency": "eur"
+ },
+ "description": "<p>About the role</p>",
+ "requirements": "<ul><li>A nursing degree</li></ul>",
+ "benefits": "<p>Health insurance</p>"
+}

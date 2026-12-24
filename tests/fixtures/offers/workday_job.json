@@ -1,0 +1,16 @@
+{
+ "jobPostingInfo": {
+  "title": "Staff Nurse",
+  "location": "Portugal-Lisbon",
+  "additionalLocations": [
+   "Portugal-Porto"
+  ],
+  "country": {
+   "descriptor": "Portugal"
+  },
+  "remoteType": "Hybrid"
+ },
+ "hiringOrganization": {
+  "name": "Acme Health Lda. [Portugal]"
+ }
+}

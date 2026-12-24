@@ -1,0 +1,21 @@
+[
+  {"application": ["Ácme Héalth", "Staff  Nurse"], "offer": ["Acme Health", "Staff Nurse"], "same": true},
+  {"application": ["Acme Health GmbH", "Staff Nurse (m/w/d)"], "offer": ["Acme Health", "Staff Nurse"], "same": true},
+  {"application": ["Acme Health", "Staff Nurse"], "offer": ["Acme Health GmbH & Co. KG", "Staff Nurse (all genders)"], "same": true},
+  {"application": ["Acme Health, S.L.", "Enfermero/a"], "offer": ["Acme Health SL", "Enfermero"], "same": true},
+  {"application": ["Acme Health Sp. z o.o.", "Staff Nurse"], "offer": ["Acme Health", "Staff Nurse"], "same": true},
+  {"application": ["Acme Health Pvt. Ltd.", "Staff Nurse"], "offer": ["Acme Health", "Staff Nurse"], "same": true},
+  {"application": ["Acme Health Pty Ltd", "Staff Nurse"], "offer": ["Acme Health", "Staff Nurse"], "same": true},
+  {"application": ["Acme Health LLP", "Staff Nurse"], "offer": ["Acme Health", "Staff Nurse"], "same": true},
+  {"application": ["Acme Health, Lda.", "Staff Nurse"], "offer": ["Acme Health", "Staff Nurse"], "same": true},
+  {"application": ["Acme Health A/S", "Staff Nurse"], "offer": ["Acme Health", "Staff Nurse"], "same": true},
+  {"application": ["Acme Health L.P.", "Staff Nurse"], "offer": ["Acme Health", "Staff Nurse"], "same": true},
+  {"application": ["Acme Health S.A. de C.V.", "Staff Nurse"], "offer": ["Acme Health", "Staff Nurse"], "same": true},
+  {"application": ["Acme Health Corporation", "Staff Nurse"], "offer": ["Acme Health", "Staff Nurse"], "same": true},
+  {"application": ["GmbH", "Staff Nurse"], "offer": ["Acme Health", "Staff Nurse"], "same": false},
+  {"application": ["Ácme, Inc.", "C++ / C# Developer"], "offer": ["ACME", "C++, C# developer"], "same": true},
+  {"application": ["Acme", "C++ Developer"], "offer": ["Acme", "C# Developer"], "same": false},
+  {"application": ["Acme", "Staff Nurse"], "offer": ["Acme Health", "Staff Nurse"], "same": false},
+  {"application": ["Acme Health", "Staff Nurse"], "offer": ["Acme Health", "Staff Nurse, Night Shift"], "same": false},
+  {"application": ["", "Staff Nurse"], "offer": ["", "Staff Nurse"], "same": false}
+]

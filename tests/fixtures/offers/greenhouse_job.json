@@ -1,0 +1,28 @@
+{
+ "id": 4567890,
+ "title": "Staff Nurse",
+ "company_name": "Acme Health",
+ "location": {
+  "name": "Remote"
+ },
+ "first_published": "2026-12-13T10:15:00-05:00",
+ "offices": [
+  {
+   "id": 1,
+   "name": "Remote - Portugal"
+  },
+  {
+   "id": 2,
+   "name": "Remote"
+  }
+ ],
+ "pay_input_ranges": [
+  {
+   "min_cents": 4100000,
+   "max_cents": 5700000,
+   "currency_type": "EUR",
+   "title": "Zone A"
+  }
+ ],
+ "content": "&lt;p&gt;We are a team of nurses &amp;amp; doctors.&lt;/p&gt;"
+}

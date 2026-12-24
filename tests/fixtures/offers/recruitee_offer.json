@@ -1,0 +1,34 @@
+{
+ "offer": {
+  "id": 123456,
+  "slug": "staff-nurse",
+  "status": "published",
+  "title": "Staff Nurse",
+  "company_name": "Acme Health",
+  "location": "Porto, Portugal",
+  "locations": [
+   {
+    "city": "Porto",
+    "country": "Portugal",
+    "name": "Porto clinic"
+   },
+   {
+    "city": null,
+    "country": null,
+    "name": "Remote"
+   }
+  ],
+  "hybrid": false,
+  "remote": true,
+  "on_site": false,
+  "published_at": "2026-12-14 09:30:00 UTC",
+  "salary": {
+   "min": "30000",
+   "max": "38000",
+   "currency": "EUR",
+   "period": "year"
+  },
+  "description": "<p>About the role</p>",
+  "requirements": "<p>A nursing degree</p>"
+ }
+}

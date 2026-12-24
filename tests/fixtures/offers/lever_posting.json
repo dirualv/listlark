@@ -1,0 +1,23 @@
+{
+ "id": "0a1b2c3d-1111-2222-3333-444455556666",
+ "text": "Staff Nurse",
+ "categories": {
+  "location": "Lisbon",
+  "allLocations": [
+   "Lisbon",
+   "Berlin"
+  ],
+  "team": "Care"
+ },
+ "country": "PT",
+ "workplaceType": "hybrid",
+ "createdAt": 1797148800000,
+ "descriptionPlain": "You will work with our team.",
+ "additionalPlain": "We meet 3 days a week in the office.",
+ "salaryRange": {
+  "min": 2500,
+  "max": 3200,
+  "currency": "EUR",
+  "interval": "per-month-salary"
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "offers": [
+    {"id": 1000001, "slug": "staff-nurse", "title": "Staff Nurse", "published_at": "2026-12-14 12:00:00 UTC",
+     "careers_url": "https://acme.recruitee.com/o/staff-nurse"},
+    {"id": 1000002, "slug": "data-analyst", "title": "Data Analyst", "published_at": "2026-12-14 12:00:00 UTC",
+     "careers_url": "https://careers.acme.example/o/data-analyst"},
+    {"id": 1000003, "slug": "staff-nurse-nights", "title": "Staff Nurse (nights)",
+     "published_at": "2026-12-13 12:00:00 UTC"},
+    {"id": 1000004, "slug": "staff-nurse-weekends", "title": "Staff Nurse (weekends)",
+     "published_at": "2026-12-14 12:00:00 UTC", "careers_url": "javascript:alert(1)"},
+    {"id": 1000005, "slug": "cook", "title": "Cook", "published_at": "2026-12-14 12:00:00 UTC",
+     "careers_url": "https://acme.recruitee.com/o/cook"},
+    {"id": 1000006, "slug": "staff-nurse-autumn", "title": "Staff Nurse", "published_at": "2026-11-30 12:00:00 UTC",
+     "careers_url": "https://acme.recruitee.com/o/staff-nurse-autumn"}
+  ]
+}
