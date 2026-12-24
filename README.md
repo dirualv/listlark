@@ -1,10 +1,7 @@
 <div align="center">
 
 <h1>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
-  <img src="docs/images/logo-light.svg" alt="Listlark" width="350">
-</picture>
+<img src="docs/images/logo.svg" alt="Listlark" width="420">
 </h1>
 
 ### Job hunting is a second job. Listlark does the boring half.
