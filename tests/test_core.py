@@ -1189,12 +1189,14 @@ class RepositoryTest(DataDirCase):
                        "start.bat", "Listlark.ps1"]
         self.assertEqual(sorted(set(left_around) - set(self.ignored(left_around))), [])
         # What the repository is meant to hold besides the app is not caught by that
-        expected = ["README.md", "README.de.md", "README.es.md", "LICENSE", "pyproject.toml",
-                    ".github/workflows/tests.yml", "docs/images/summary-light.webp", "docs/images/keyboard-dark.gif",
-                    "docs/images/logo.svg"]
+        expected = ["README.md", "README.de.md", "README.es.md", "LICENSE", "CONTRIBUTING.md", "SECURITY.md",
+                    "AGENTS.md", "pyproject.toml", ".github/workflows/tests.yml", ".github/release.yml",
+                    ".github/renovate.json5", ".github/pull_request_template.md", "docs/images/summary-light.webp",
+                    "docs/images/keyboard-dark.gif", "docs/images/logo.svg"]
         self.assertEqual(self.ignored(expected), [])
         # … and nothing else gets in under their names or in their folder
         near = ["README-private.md", "README_notes.md", "README.md.bak", ".github/private-notes.md",
+                "AGENTS.local.md", "CONTRIBUTING.txt", ".github/renovate.json5.bak", ".github/other.json5",
                 ".github/workflows/notes.txt", ".github/secrets.json", "docs/summary-light.webp",
                 "docs/images/notes.md", "docs/images/screenshot.png", "docs/images/photo.jpg", "docs/images/cv.webp",
                 "docs/images/mine/summary.webp", "docs/images/tracking-applications.svg"]
@@ -1235,6 +1237,13 @@ class RepositoryTest(DataDirCase):
                    "listlark/sync 2.py", "web/js/main copy.js",
                    "secrets.example.json.bak", "web/config.example.json", "config.example.json.old"]
         self.assertEqual(sorted(set(copies) - set(self.ignored(copies))), [])
+
+    def test_the_version_is_the_same_everywhere(self):
+        """It is changed by hand in three files, and one is easily forgotten."""
+        said = {name: re.search(pattern, (self.ROOT / name).read_text("utf-8")) for name, pattern in (
+            ("config.example.json", r'"Listlark/([^ ]+) '), ("README.md", r"This is version (\d+\.\d+\.\d+)"))}
+        self.assertEqual({name: found and found[1] for name, found in said.items()},
+                         dict.fromkeys(said, listlark.__version__))
 
     def test_the_example_files_hold_invented_values_only(self):
         """They are in the repository on purpose, next to where the real ones would be put by mistake: whoever

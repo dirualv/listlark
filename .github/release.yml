@@ -1,0 +1,11 @@
+# How GitHub sorts the pull requests in the notes of a version, by their labels.
+changelog:
+  exclude:
+    labels: [dependencies]
+  categories:
+    - title: New
+      labels: [enhancement]
+    - title: Fixed
+      labels: [bug]
+    - title: Other changes
+      labels: ["*"]

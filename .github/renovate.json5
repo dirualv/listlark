@@ -1,0 +1,17 @@
+// Renovate opens a pull request when something Listlark is built with has a new version. The app itself needs nothing
+// installed besides Python, so that is only the actions of the workflows. The version of Listlark is changed by hand
+// (see "Versions" in CONTRIBUTING.md).
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: [
+    "config:recommended",
+    "helpers:pinGitHubActionDigestsToSemver", // each action by its commit, which nobody can change afterwards
+    "schedule:monthly",
+    ":semanticCommitsDisabled",
+    ":disableDependencyDashboard",
+  ],
+  enabledManagers: ["github-actions"],
+  minimumReleaseAge: "7 days", // time for a bad version to be found out
+  labels: ["dependencies"],
+  packageRules: [{ matchManagers: ["github-actions"], groupName: "GitHub Actions" }],
+}

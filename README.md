@@ -181,7 +181,7 @@ The last column needs an engine that can search the web.
 
 ## Development
 
-The server uses only Python's standard library, and the page is plain JavaScript with no build step.
+The server uses only Python's standard library, and the page is plain JavaScript with no build step. To change something, read [how to contribute](CONTRIBUTING.md) first. Security problems are [reported in private](SECURITY.md).
 
 ```
 listlark/   the server: job sources, sync, AI, mail and schedule

@@ -31,13 +31,13 @@ jobs:
           - system: macos-latest            # the dearest system by far, and the oldest Python is tried on the others
             python: "3.11"
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
 
@@ -59,3 +59,15 @@ jobs:
       - name: Listlark itself, opened and starting by itself
         if: ${{ !cancelled() }}
         run: python tests/trial.py --with-the-system
+
+  # The one that main asks for before a pull request can be merged: the list of systems above can change without
+  # having to change the rules of the repository
+  all:
+    name: All tests
+    if: ${{ always() }}
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Did they pass on every system?
+        run: test "${{ needs.tests.result }}" = success
