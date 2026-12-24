@@ -57,7 +57,9 @@ def is_excluded(company, excluded=None):
 
 def identify(url, excluded=None):
     """The candidate {"id", "site", "url", …} if the address is a job offer; None if it is anything else. `excluded`:
-    what `excluded_keys()` gave, if already read."""
+    what `excluded_keys()` gave, if already read. What cannot be an address is a ValueError or a TypeError."""
+    if not isinstance(url, str):        # not every version of Python complains about None
+        raise TypeError("an address is a text")
     u = urllib.parse.urlsplit(url)
     where = (u.hostname or "").lower().removeprefix("www.") + u.path
     if where.rstrip("/") == "wellfound.com/jobs":       # in Wellfound's mails the offer goes in the parameters

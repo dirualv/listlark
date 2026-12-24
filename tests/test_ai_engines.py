@@ -378,9 +378,15 @@ class CodexTest(DataDirCase):
         folder = paths.work_dir("codex")
         gone = subprocess.Popen([sys.executable, "-c", "pass"])
         gone.wait()
-        (folder / f"codex-{gone.pid}-x.answer.json").write_text("{}", "utf-8")
+        left = folder / f"codex-{gone.pid}-x.answer.json"
+        left.write_text("{}", "utf-8")
         (folder / f"codex-{os.getpid()}-y.schema.json").write_text("{}", "utf-8")
         (folder / "notes.txt").write_text("kept", "utf-8")
+        if os.name == "nt":         # there is no safe way to ask there whether a process is gone: only its age counts
+            codex.sweep()
+            self.assertTrue(left.exists())
+            long_ago = time.time() - 2 * codex.MAX_SECONDS - 5
+            os.utime(left, (long_ago, long_ago))
         codex.sweep()
         self.assertEqual([p.name for p in folder.iterdir()], ["notes.txt"])
 

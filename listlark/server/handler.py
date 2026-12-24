@@ -37,6 +37,7 @@ from . import payloads_v1, security, static
 logger = log.get("server")
 
 MAX_BODY = 100_000                  # bytes of a request body, unless the route says otherwise
+MAX_DEPTH = 100                     # objects and lists of a request body, one inside another: the page sends a handful
 DRAIN_LIMIT = 16 * 1024 * 1024      # an unwanted body up to this size is read and thrown away before answering
 STATUS = {"bad_request": 400, "forbidden": 403, "not_found": 404, "file_too_large": 413}
 HEALTH = "/api/health"
@@ -45,6 +46,18 @@ OLDEST_PROTOCOL = "HTTP/0.9"          # a request line without a version: never 
 
 _LENGTH = re.compile(r"[0-9]{1,12}")
 _NAMED_PART = re.compile(r"<([a-z_][a-z0-9_]*)>")
+
+
+def too_deep(value):
+    """Are there more than MAX_DEPTH objects and lists in it, one inside another? How many Python can go through
+    before it fails depends on its version and on the system, and also on what is done with them."""
+    level = [value]
+    for _ in range(MAX_DEPTH):
+        level = [inside for each in level for inside in (each.values() if isinstance(each, dict) else each)
+                 if isinstance(inside, (dict, list))]
+        if not level:
+            return False
+    return True
 
 
 def max_body(limit):
@@ -234,7 +247,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _body(self, limit):
         """The body of the request as a JSON object ({} if there is none). Anything else is a bad request: a body
-        that is too long, cut short, sent in pieces, not JSON, or JSON that is not an object."""
+        that is too long, cut short, sent in pieces, not JSON, or JSON that is not an object or is nested too deep."""
         length = self._declared_length()
         if length is None or length > limit or self.headers.get("Transfer-Encoding"):
             raise ListlarkError("bad_request")
@@ -246,7 +259,7 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(raw or b"{}")
         except (ValueError, RecursionError):
             raise ListlarkError("bad_request") from None
-        if not isinstance(body, dict):
+        if not isinstance(body, dict) or too_deep(body):
             raise ListlarkError("bad_request")
         return body
 

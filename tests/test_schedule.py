@@ -1243,7 +1243,8 @@ class BuildTest(NotifierCase):
         self.assertEqual(info["CFBundleExecutable"], "applet")
         self.assertEqual(sorted(path.name for path in (self.folder).iterdir()), ["Listlark.app"],
                          "nothing of the building is left")
-        self.assertEqual(os.stat(self.folder).st_mode & 0o777, 0o700)
+        if os.name != "nt":
+            self.assertEqual(os.stat(self.folder).st_mode & 0o777, 0o700)
 
     def test_once_built_it_is_only_checked(self):
         notify.ensure_notifier()
@@ -1358,7 +1359,8 @@ class SendTest(NotifierCase):
         self.assertEqual(self.tools.calls[-1], ["/usr/bin/open", "-g", str(self.app)])
         self.assertEqual(self.message.read_text("utf-8"),
                          "Listlark\n3 new jobs with a good fit · Nurse at Acme and 2 more")
-        self.assertEqual(os.stat(self.message).st_mode & 0o777, 0o600)
+        if os.name != "nt":
+            self.assertEqual(os.stat(self.message).st_mode & 0o777, 0o600)
         # the next one finds the app ready
         self.tools.calls.clear()
         self.assertTrue(notify.send("1 new offer", title="Listlark -x\n", platform="darwin"))

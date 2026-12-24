@@ -116,7 +116,12 @@ class Listlark:
             subprocess.run(["taskkill", "/F", "/T", "/PID", str(launcher.pid)], capture_output=True)
         else:
             os.killpg(launcher.pid, signal.SIGINT)
-        return launcher.wait(30)
+        try:
+            return launcher.wait(30)
+        except subprocess.TimeoutExpired:
+            if not WINDOWS:
+                os.killpg(launcher.pid, signal.SIGKILL)
+            sys.exit("Failed: it does not end when it is closed")
 
     def show_logs(self):
         for file in (self.work / "launcher.log", self.data / "logs/service.log", self.data / "logs/listlark.log"):
@@ -201,6 +206,8 @@ def main():
                         help="also have it start by itself, which changes this computer")
     args = parser.parse_args()
     sys.stdout.reconfigure(errors="backslashreplace")
+    # A shell that runs this in the background has it ignore Ctrl+C, and so would everything that is started here
+    signal.signal(signal.SIGINT, signal.default_int_handler)
     work = Path(tempfile.mkdtemp(prefix="listlark-trial-")).resolve()
     listlark, changed = None, False
     try:

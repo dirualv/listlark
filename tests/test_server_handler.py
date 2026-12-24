@@ -174,9 +174,16 @@ class BodyTest(ServerCase):
         self.assertEqual(self.calls, [])
 
     def test_too_deep_is_a_bad_request_not_a_crash(self):
+        def nested(levels, opening=b'{"a":', closing=b"}"):
+            return opening * levels + b"1" + closing * levels
+
         self.assertEqual(self.post(b"[" * 90_000), (400, error("bad_request")))
-        # Whether a very deep object can be read depends on the Python version; either way it is answered
-        self.assertIn(self.post(b'{"a":' * 15_000 + b"1" + b"}" * 15_000)[0], (200, 400))
+        for levels in (15_000, handler.MAX_DEPTH + 1):      # one Python cannot always read, and one that it can
+            self.assertEqual(self.post(nested(levels)), (400, error("bad_request")), levels)
+        self.assertEqual(self.post(b'{"a":' + nested(handler.MAX_DEPTH, b"[", b"]") + b"}"), (400, error("bad_request")))
+        self.assertEqual(self.calls, [])
+        self.assertEqual(self.post(nested(handler.MAX_DEPTH))[0], 200)
+        self.assertEqual(self.post(b'{"a":' + nested(handler.MAX_DEPTH - 1, b"[", b"]") + b"}")[0], 200)
         self.assertEqual(self.request("GET", "/api/health")[0], 200)
 
     def test_the_limit(self):

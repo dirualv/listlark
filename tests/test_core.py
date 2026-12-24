@@ -1110,10 +1110,11 @@ class RepositoryTest(DataDirCase):
         environment = {**os.environ, "HOME": str(folder), "XDG_CONFIG_HOME": str(folder / "none"),
                        "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
         subprocess.run(["git", "init", "-q", str(folder)], check=True, capture_output=True, env=environment)
-        answer = subprocess.run(["git", "-C", str(folder), "check-ignore", "--stdin"], input="\n".join(names),
-                                capture_output=True, text=True, env=environment)
+        # As bytes, and with no line endings: Windows would change them on the way
+        answer = subprocess.run(["git", "-C", str(folder), "check-ignore", "-z", "--stdin"],
+                                input="\0".join(names).encode("utf-8"), capture_output=True, env=environment)
         self.assertIn(answer.returncode, (0, 1), answer.stderr)
-        return answer.stdout.split("\n")[:-1]
+        return answer.stdout.decode("utf-8").split("\0")[:-1]
 
     def package_files(self):
         files = [p.relative_to(self.ROOT).as_posix() for top in ("listlark", "web", "tests")

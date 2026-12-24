@@ -21,8 +21,8 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest import mock
 
-from listlark import (__version__, check, cli, config, packages, paths, service_linux, service_login, service_macos,
-                      service_windows)
+from listlark import (PYTHON, __version__, check, cli, config, packages, paths, service_linux, service_login,
+                      service_macos, service_windows)
 from listlark.errors import ListlarkError
 from listlark.server import app
 
@@ -77,7 +77,7 @@ class CheckTest(CheckCase):
         self.assertTrue(self.line(out, "The page is in place").strip().startswith("ok"))
         self.assertTrue(self.line(out, "Codex is not installed").strip().startswith("--"))
         self.assertIn("-> only needed for that", out)
-        self.assertIn("Start it with: python3 -m listlark", out)
+        self.assertIn(f"Start it with: {PYTHON} -m listlark", out)
         self.assertEqual(self.probed, [PORT])
 
     def test_it_only_looks(self):
@@ -87,7 +87,7 @@ class CheckTest(CheckCase):
         self.assertEqual(status, 0)
         self.assertIn("(made the first time Listlark starts)", out)
         self.assertFalse(folder.exists())
-        self.assertNotIn(str(Path.home()), out.replace("~", ""), "the home folder is written as ~")
+        self.assertNotIn(str(Path.home()), self.line(out, "Data folder"), "the home folder is written as ~")
 
     def test_the_same_minimum_as_the_entry_point(self):
         self.assertEqual(check.MINIMUM, entry_point.MINIMUM_PYTHON)
@@ -257,7 +257,7 @@ class AutostartTest(DataDirCase):
             status, out, _ = self.start()
             self.assertEqual(status, 0)
             self.serve.assert_called_once_with(port=None, launchd=False, background=False, open_browser=True)
-            self.assertIn("python3 -m listlark service install", out)
+            self.assertIn(f"{PYTHON} -m listlark service install", out)
             self.assertIs(config.get("setup.autostart_offered"), True)
         self.install.assert_not_called()
 
@@ -378,7 +378,7 @@ class AlreadyRunningTest(DataDirCase):
         port = self.taken_port()
         for service, words in ((None, "Stop that one"),
                                (service_macos.Service("python3", port + 1), "Stop that one"),
-                               (service_macos.Service("python3", port), "python3 -m listlark service install")):
+                               (service_macos.Service("python3", port), f"{PYTHON} -m listlark service install")):
             out = io.StringIO()
             with redirect_stdout(out), mock.patch.object(service_macos, "running_version", return_value="0.0.9"), \
                     mock.patch.object(service_macos, "installed_service", return_value=service):

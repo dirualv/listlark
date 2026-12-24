@@ -519,8 +519,14 @@ class BindTest(DataDirCase):
         listener.setsockopt.assert_called_once_with(socket.SOL_SOCKET, 0xFFFB, 1)
 
         steps = []
-        with mock.patch.object(app, "WINDOWS", True), \
-                mock.patch.object(app, "take_port_alone", side_effect=lambda sock: steps.append(sock.getsockname()[1])):
+
+        def port_of(sock):
+            try:
+                steps.append(sock.getsockname()[1])
+            except OSError:                 # what Windows answers when it has none yet
+                steps.append(0)
+
+        with mock.patch.object(app, "WINDOWS", True), mock.patch.object(app, "take_port_alone", side_effect=port_of):
             server = app.Server((app.HOST, 0), routes={})
             self.addCleanup(server.server_close)
         self.assertEqual(steps, [0], "asked once, before the socket has a port")

@@ -446,7 +446,7 @@ class RealNamesTest(unittest.TestCase):
             asked.append(python)
             return python in good
 
-        with mock.patch.object(service_macos.Path, "exists", lambda path: str(path) in there), \
+        with mock.patch.object(service_macos.Path, "exists", lambda path: path.as_posix() in there), \
                 mock.patch.object(service_macos.shutil, "which", return_value=which), \
                 mock.patch.object(service_macos, "_can_run_the_app", side_effect=can_run):
             return service_macos.python3(), asked

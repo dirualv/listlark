@@ -60,7 +60,7 @@ class GetTest(SettingsCase):
         self.assertEqual(found["excluded_companies"], [])
         self.assertEqual(found["setup"], {"completed_at": None, "show_welcome": True})
         self.assertEqual(found["schedule"], {**NO_SCHEDULE, "notifications": notify.channel()})
-        self.assertEqual(found["data_folder"], str(paths.data_dir()))
+        self.assertEqual(Path(found["data_folder"]).expanduser(), paths.data_dir())
         self.assertFalse(paths.config_file().exists(), "reading writes nothing")
 
     def test_what_the_sources_lack_is_said_but_never_the_secrets(self):
@@ -357,7 +357,7 @@ class PutTest(SettingsCase):
     def test_what_cannot_be_changed_is_let_through_and_what_is_unknown_is_not(self):
         self.assertEqual(self.put({"data_folder": "/elsewhere",
                                    "search": {"max_roles": 99, "max_age_choices": [1]}})[0], 200)
-        self.assertEqual(self.get()["data_folder"], str(paths.data_dir()))
+        self.assertEqual(Path(self.get()["data_folder"]).expanduser(), paths.data_dir())
         self.assertEqual(self.get()["search"], NO_FILTERS)
         for body, field in [({"ai": {}}, "ai"), ({"server": {"port": 1}}, "server"), ({"search": {"roles": []}},
                             "search.roles"), ({"search": []}, "search"), ({"setup": None}, "setup"),

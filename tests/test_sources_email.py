@@ -710,13 +710,29 @@ class MailboxTest(MailCase):
             b"To:", b"From: group:; <jobalerts-noreply@linkedin.com>\r\nTo:", 1)
         far_away = raw_mail(WELLFOUND, "New jobs for you", plain="nothing", date=False).replace(
             b"Subject:", b"Date: Fri, 31 Dec 9999 23:59:59 -1200\r\nSubject:", 1)
-        with self.assertLogs(email_alerts.logger, level="WARNING") as logs:
+        # Python 3.15 can read them, and the first one turns out to come from nobody: there is nothing to warn about
+        with mock.patch.object(email_alerts.logger, "warning"):
             candidates, sites = self.search(Mailbox({"INBOX": [no_sender, linkedin, far_away, wellfound]}))
         self.assertEqual([c["id"] for c in candidates],
                          ["linkedin:4000000001", "linkedin:4000000002", "wellfound:3000001"])
         self.assertEqual(sites["linkedin"], {"mails": 1, "offers": 2})
+
+    def test_a_mail_that_cannot_be_opened_is_skipped(self):
+        linkedin, wellfound, _ = self.alerts()
+        opened = email_alerts.open_message
+
+        def open_message(raw):
+            if raw == linkedin:
+                raise IndexError("list index out of range")
+            return opened(raw)
+
+        with mock.patch.object(email_alerts, "open_message", open_message), \
+                self.assertLogs(email_alerts.logger, level="WARNING") as logs:
+            candidates, sites = self.search(Mailbox({"INBOX": [linkedin, wellfound]}))
+        self.assertEqual([c["id"] for c in candidates], ["wellfound:3000001"])
+        self.assertNotIn("linkedin", sites)
         self.assertEqual(len(logs.output), 1)
-        self.assertIn("Skipped a mail that could not be opened", logs.output[0])
+        self.assertIn("Skipped a mail that could not be opened (IndexError)", logs.output[0])
 
     def test_a_mail_with_an_endless_header_does_not_hide_the_others(self):
         linkedin, wellfound, _ = self.alerts()

@@ -166,12 +166,14 @@ class Asking(DataDirCase):
         with mock.patch("listlark.ai.claude_cli._asking", 1):
             claude_cli.ask("system", "message", {})
         kept = sorted(p.name for p in folder.iterdir())
-        self.assertEqual(kept, sorted([mine, other, unnamed, "notes.md", "system-1-x.txt"]))
+        # On Windows there is no safe way to ask whether a process is gone: its file waits until it is too old
+        unknown = [dead] if os.name == "nt" else []
+        self.assertEqual(kept, sorted([mine, other, unnamed, "notes.md", "system-1-x.txt", *unknown]))
         # With no question of its own in progress, its own files are leftovers too. The file of another process
         # that is still running may belong to a question it is asking right now: it stays
         claude_cli.ask("system", "message", {})
         self.assertEqual(sorted(p.name for p in folder.iterdir()),
-                         sorted([other, unnamed, "notes.md", "system-1-x.txt"]))
+                         sorted([other, unnamed, "notes.md", "system-1-x.txt", *unknown]))
         self.assertEqual(claude_cli._asking, 0)
 
     def test_leftovers_are_removed_when_the_app_starts(self):
