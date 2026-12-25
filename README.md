@@ -19,7 +19,7 @@ and keeps every application on track. It runs on your own computer: no account, 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/summary-dark.webp">
-  <img src="docs/images/summary-light.webp" alt="The Summary page: weekly goal, interview rate, jobs to review with their fit, what is coming up and the latest applications">
+  <img src="docs/images/summary-light.webp" alt="The Summary page: weekly goal, interview rate, jobs to review with their fit, the job sites to open, the latest applications and a calendar of activity">
 </picture>
 
 <sub>The person, companies, jobs and numbers in these screenshots are invented.</sub>
