@@ -2,6 +2,7 @@
 what must never go into them. Nothing is downloaded or made here: .github/workflows/downloads.yml does that."""
 
 import contextlib
+import fnmatch
 import importlib.util
 import io
 import os
@@ -101,6 +102,12 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(sorted(p.relative_to(made).as_posix() for p in made.rglob("*") if p.is_file()), sorted(
             [*keep, bundle.MARK, "lib/python3.14/site-packages/pypdf/__init__.py"]))
         self.assertTrue(library.is_dir())
+
+    def test_nothing_of_the_library_is_taken_out_by_its_name_on_windows(self):
+        """There, "lib/thread*" is also Lib\\threading.py."""
+        for name in (p.name for p in Path(os.__file__).parent.iterdir()):
+            if not any(fnmatch.fnmatch(name, pattern) for pattern in self.build.UNUSED_LIBRARY):
+                self.assertEqual([p for p in self.build.UNUSED if fnmatch.fnmatch(f"lib/{name}".lower(), p.lower())], [])
 
 
 @unittest.skipIf(os.name == "nt", "it is a program for Linux")

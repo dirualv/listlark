@@ -44,9 +44,9 @@ PYPDF_AT = ("https://files.pythonhosted.org/packages/22/9e/d1dfa9f3fe72390050fff
 PYPDF_SHA256 = "50c057d2928b337757944aff50d9da4f72666381f9f94f3684f490f1380bd3f7"
 
 # What Listlark never uses of that Python: windows of its own (Tk), headers, manuals, the tests, and Python again as a
-# library (the interpreter has all of it inside)
+# library (the interpreter has all of it inside). On Windows, "lib" is also the folder of Python's library
 UNUSED = ("include", "tcl", "libs", "Scripts", "lib/pkgconfig", "lib/tcl*", "lib/tk*", "lib/itcl*",
-          "lib/thread*", "lib/libtcl*", "lib/libpython*", "bin/idle*", "bin/pip*", "bin/pydoc*", "bin/*-config",
+          "lib/thread[0-9]*", "lib/libtcl*", "lib/libpython*", "bin/idle*", "bin/pip*", "bin/pydoc*", "bin/*-config",
           "DLLs/tcl*", "DLLs/libtommath*", "DLLs/_tkinter*", "DLLs/_test*", "DLLs/_ctypes_test*", "DLLs/xxlimited*")
 UNUSED_LIBRARY = ("idlelib", "tkinter", "turtledemo", "turtle.py", "test", "ensurepip", "config-*",
                   "lib-dynload/_tkinter*", "lib-dynload/_test*", "lib-dynload/_ctypes_test*", "lib-dynload/xx*")
