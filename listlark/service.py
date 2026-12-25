@@ -5,7 +5,9 @@
     Windows    service_windows    a program that starts when the user logs in, without a window
 
 The three have the same functions: `available()`, `install()` (or update; returns the port), `uninstall()`,
-`is_installed()` and `status()`. What Linux and Windows share is in `service_login`.
+`is_installed()`, `serves_this_folder()` and `status()`; and `enable()` and `disable()`, for the switch of the settings
+page: they only say what happens from the next login on, and leave the server that runs alone. What Linux and Windows
+share is in `service_login`.
 """
 
 from . import service_linux, service_macos, service_windows

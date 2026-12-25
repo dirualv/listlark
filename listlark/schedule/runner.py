@@ -23,7 +23,7 @@ The clock (`Scheduler`) runs inside the server everywhere but where the macOS jo
 import threading
 import time
 
-from .. import config, log, service_login, service_macos, sources, store, sync, timeutil
+from .. import config, log, service, service_login, service_macos, sources, store, sync, timeutil
 from ..ai import language
 from ..errors import ListlarkError
 from ..scoring import runner as scoring
@@ -190,7 +190,8 @@ def how_it_runs():
         return "unavailable" if state.read()["job_error"] else "service"
     if not scheduler_running():
         return "unavailable"
-    return "service" if service_login.in_background() else "while_open"
+    system = service.here() if service_login.in_background() else None
+    return "service" if system is not None and system.serves_this_folder() else "while_open"
 
 
 def describe(now=None):

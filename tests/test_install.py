@@ -199,7 +199,7 @@ class CheckTest(CheckCase):
                                        (None, "/chosen/by/the/user.pem", "/chosen/by/the/user.pem")):
             self.verify_paths(cafile)
             chosen = {"SSL_CERT_FILE": theirs} if theirs else {}
-            with mock.patch.dict(os.environ, chosen), mock.patch.object(cli, "SYSTEM_CERTIFICATES", str(system)):
+            with mock.patch.dict(os.environ, chosen), mock.patch.object(cli, "SYSTEM_CERTIFICATES", (str(system),)):
                 if not theirs:
                     os.environ.pop("SSL_CERT_FILE", None)
                 cli._find_certificates()

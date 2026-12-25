@@ -2,6 +2,7 @@
 
     python3 -m listlark [run] [--port N] [--data-dir PATH] [--no-browser] [--launchd | --background]
                              [--offer-autostart]
+    python3 -m listlark open
     python3 -m listlark service install|uninstall|status
     python3 -m listlark scheduled-sync [--port N] [--data-dir PATH]
     python3 -m listlark check
@@ -9,7 +10,9 @@
     python3 -m listlark --version
 
 Without a command the server runs: it prints its address and opens the page in the browser (if Listlark is already
-running on that port, it only opens the page). `check` says whether Listlark can run here, and what to do if not.
+running on that port, it only opens the page). `open` is what the downloaded program does: it starts Listlark in the
+background if it is not running, and shows its window (see `listlark.opening`). `check` says whether Listlark can run
+here, and what to do if not.
 `scheduled-sync` asks the server on that port (the one in the settings if none is given) to start the automatic
 sync now, as the macOS job does at the chosen times (see `listlark.schedule.trigger`), and ends.
 """
@@ -19,7 +22,7 @@ import logging
 import os
 import sys
 
-from . import PYTHON, __version__, config, log, packages, paths
+from . import PYTHON, __version__, bundle, config, log, packages, paths
 from .errors import ListlarkError
 
 SERVICE_ACTIONS = ("install", "uninstall", "status")
@@ -85,8 +88,10 @@ def build_parser():
                                      "job search. Without a command, the server runs.")
     parser.add_argument("--version", action="version", version=f"listlark {__version__}")
     _add_options(parser, run=True, default=None)
-    commands = parser.add_subparsers(dest="command", metavar="{run,service,scheduled-sync,check,paths}")
+    commands = parser.add_subparsers(dest="command", metavar="{run,open,service,scheduled-sync,check,paths}")
     _add_options(commands.add_parser("run", help="run the server (the default)"), run=True, default=argparse.SUPPRESS)
+    _add_options(commands.add_parser("open", help="start it in the background if it is not running, and show its "
+                                     "window"), run=False, default=argparse.SUPPRESS)
     service = commands.add_parser("service", help="have Listlark start by itself, without a window")
     service.add_argument("action", choices=SERVICE_ACTIONS)
     _add_options(service, run=False, default=argparse.SUPPRESS)
@@ -139,17 +144,23 @@ def _keep_data_private(create):
         pass                    # it will be said by whatever needs the folder next
 
 
-SYSTEM_CERTIFICATES = "/etc/ssl/cert.pem"        # macOS and the BSDs always have it
+# macOS and the BSDs; Debian, Ubuntu and Arch; Fedora and Red Hat; openSUSE
+SYSTEM_CERTIFICATES = ("/etc/ssl/cert.pem", "/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.crt",
+                       "/etc/ssl/ca-bundle.pem")
 
 
 def _find_certificates():
     """The Python of python.org's installer for macOS has no root certificates until a step of its own is run by hand,
-    and without them no job site can be reached: the ones of the system are used then."""
+    and without them no job site can be reached; and the Python that comes with Listlark looks for them in one place,
+    which is not where every Linux keeps them: the ones of the system are used then."""
     import ssl      # only now: most commands do not need it
 
     known = ssl.get_default_verify_paths()
-    if not (known.cafile or known.capath) and os.path.isfile(SYSTEM_CERTIFICATES):
-        os.environ.setdefault(known.openssl_cafile_env, SYSTEM_CERTIFICATES)
+    if known.cafile or (known.capath and not bundle.runtime()):
+        return
+    found = next(filter(os.path.isfile, SYSTEM_CERTIFICATES), None)
+    if found:
+        os.environ.setdefault(known.openssl_cafile_env, found)
 
 
 def _plain_output():
@@ -311,7 +322,10 @@ def main(argv=None):
     if args.command == "check":         # it only looks: not even the folder's permissions are touched
         from . import check
         return check.run()
-    _keep_data_private(create=args.command == "run")
+    _keep_data_private(create=args.command in ("run", "open"))
+    if args.command == "open":
+        from . import opening
+        return opening.run()
     if args.command == "paths":
         return _show_paths()
     if args.command == "service":

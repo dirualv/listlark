@@ -13,6 +13,16 @@
 !/.github/**/
 !/.github/**/*.yml
 !/.github/pull_request_template.md
+!/packaging/
+/packaging/**
+!/packaging/build.py
+!/packaging/try_it.py
+!/packaging/launcher_macos.c
+!/packaging/listlark_linux.sh
+!/packaging/listlark_windows.iss
+!/packaging/icons/
+!/packaging/icons/icon.icns
+!/packaging/icons/icon.ico
 !/README.md
 !/README.??.md
 !/LICENSE

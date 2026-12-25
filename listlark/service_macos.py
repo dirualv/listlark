@@ -36,7 +36,7 @@ import urllib.request
 from collections import namedtuple
 from pathlib import Path
 
-from . import config, paths
+from . import bundle, config, paths
 from .errors import ListlarkError
 
 LABEL = "local.listlark"
@@ -84,6 +84,7 @@ def port():
 
 
 MINIMUM_PYTHON = (3, 11)
+REMOVE_TRIES = 20               # looks, a quarter of a second apart, at a copy that cannot be removed yet
 
 
 def _can_run_the_app(python):
@@ -99,7 +100,11 @@ def _can_run_the_app(python):
 
 def python3():
     """The interpreter the service runs with: the first of the usual places with a Python that can run the app (a
-    service does not see the PATH of a terminal, nor the folders macOS keeps from it), else the one running now."""
+    service does not see the PATH of a terminal, nor the folders macOS keeps from it), else the one running now. If
+    Listlark came with its own, that one."""
+    own = bundle.python_of(app_dir())
+    if own:
+        return own
     candidates = ["/opt/homebrew/bin/python3", "/usr/local/bin/python3", shutil.which("python3")]
     for candidate in dict.fromkeys(c for c in candidates if c):
         if Path(candidate).exists() and _can_run_the_app(candidate):
@@ -140,7 +145,8 @@ def stop(label=LABEL):
 
 
 def copy_app():
-    """Put a fresh copy of the code and of the page in the data folder, replacing the one before."""
+    """Put a fresh copy of the code and of the page in the data folder (and of the Python that came with them, if one
+    did), replacing the one before."""
     target = app_dir()
     if paths.package_dir().is_relative_to(target.resolve()):
         return target               # already running from that copy
@@ -150,9 +156,20 @@ def copy_app():
     skip = shutil.ignore_patterns("__pycache__", "*.pyc", ".*")
     shutil.copytree(paths.package_dir(), fresh / "listlark", ignore=skip)
     shutil.copytree(paths.web_dir(), fresh / "web", ignore=skip)
-    shutil.rmtree(target, ignore_errors=True)
+    bundle.copy_into(fresh)
+    remove_copy()
     os.replace(fresh, target)
     return target
+
+
+def remove_copy():
+    """Remove the copy of the code. Windows keeps the files of a program that is only just ending: it is given a
+    moment."""
+    for _ in range(REMOVE_TRIES):
+        shutil.rmtree(app_dir(), ignore_errors=True)
+        if not app_dir().exists():
+            return
+        time.sleep(0.25)
 
 
 def plist(number):
@@ -213,13 +230,45 @@ def install():
     return number
 
 
+def enable():
+    """Have macOS start Listlark from the next login on, without touching the server that runs now (which may be the
+    one that is asked)."""
+    number = port()
+    try:
+        copy_app()
+        paths.ensure_private_dir(paths.logs_dir())
+        plist_file().parent.mkdir(parents=True, exist_ok=True)
+        with open(plist_file(), "wb") as f:
+            plistlib.dump(plist(number), f)
+    except OSError as e:
+        raise _refused(str(e)) from None
+    from .schedule import job
+    job.update()
+
+
+def still_loaded():
+    """Does launchd still have the service of the data folder in use? (`disable` leaves it there until the session
+    ends.)"""
+    if not available():
+        return False
+    found = subprocess.run(["launchctl", "print", f"{domain()}/{LABEL}"], capture_output=True, text=True)
+    return found.returncode == 0 and any(line.strip() == f"LISTLARK_DATA_DIR => {paths.data_dir()}"
+                                         for line in (found.stdout or "").splitlines())
+
+
+def disable():
+    """The opposite of `enable`: what runs now goes on until the session ends."""
+    remove_schedule()
+    plist_file().unlink(missing_ok=True)
+
+
 def uninstall():
     """Remove the service, the job of the automatic sync and the copy of the code. Settings and data are not
     touched."""
     stop()
     remove_schedule()
     plist_file().unlink(missing_ok=True)
-    shutil.rmtree(app_dir(), ignore_errors=True)
+    remove_copy()
 
 
 # ---------- the job of the automatic sync ----------
@@ -254,6 +303,11 @@ def installed_service():
             or not config.is_port(number):
         return None
     return Service(arguments[0], number)
+
+
+def serves_this_folder():
+    """Is the service installed, and for the data folder in use?"""
+    return installed_service() is not None
 
 
 def calendar(times, days):

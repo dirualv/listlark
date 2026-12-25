@@ -27,8 +27,8 @@ How to run it and its tests is in the [README](README.md#development).
 
 Versions are `MAJOR.MINOR.PATCH`, as in [Semantic Versioning](https://semver.org). While it starts with 0, new things raise the middle number and fixes raise the last one. It becomes 1.0.0 when it has been tried on real Windows and Linux computers and the format of the saved data is settled.
 
-To publish one, first start the tests by hand (Actions › Tests › Run workflow), which tries macOS too, and see that there are no warnings. Then:
+To publish one, first start the tests and the downloads by hand (Actions › Tests and Actions › Downloads, Run workflow), which try macOS too, and see that there are no warnings. Then:
 
 1. In a pull request, change the number in `listlark/__init__.py`, `config.example.json` and `README.md`. A test checks that they agree.
-2. Once merged, tag that commit of `main` as `vX.Y.Z`.
-3. Write the release as a draft, from the notes GitHub generates, and publish it. From then on neither the tag nor its files can change: a mistake is fixed in the next version.
+2. Once merged, tag that commit of `main` as `vX.Y.Z`. GitHub makes the downloads, tries them, and leaves them in a draft of the release with the notes it generates. If one of them didn't work there is no draft: the warnings of the run say why.
+3. Read the draft, and publish it. The buttons of the README then lead to its files. From then on neither the tag nor its files can change: a mistake is fixed in the next version.

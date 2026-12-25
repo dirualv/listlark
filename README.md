@@ -10,8 +10,11 @@ For anyone looking for a job at a tech company or a startup, whatever the role.<
 It collects new openings from thousands of company job boards, shows you which ones fit and why,<br>
 and keeps every application on track. It runs on your own computer: no account, no cloud, no tracking.
 
-<a href="#quick-start"><img src="https://img.shields.io/badge/Python-3.11%2B-286ebc" alt="Python 3.11 or newer"></a>
-<a href="#quick-start"><img src="https://img.shields.io/badge/packages_to_install-none-286ebc" alt="No packages to install"></a>
+<a href="https://github.com/dirualv/listlark/releases/latest/download/Listlark-macOS.dmg"><img src="https://img.shields.io/badge/Download_for-macOS-286ebc?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS"></a>
+<a href="https://github.com/dirualv/listlark/releases/latest/download/Listlark-Windows.exe"><img src="https://img.shields.io/badge/Download_for-Windows-286ebc?style=for-the-badge" alt="Download for Windows"></a>
+<a href="https://github.com/dirualv/listlark/releases/latest/download/Listlark-Linux.tar.gz"><img src="https://img.shields.io/badge/Download_for-Linux-286ebc?style=for-the-badge&logo=linux&logoColor=white" alt="Download for Linux"></a>
+
+<a href="#quick-start"><img src="https://img.shields.io/badge/runs_on-your_own_computer-286ebc" alt="Runs on your own computer"></a>
 <a href="#features"><img src="https://img.shields.io/badge/speaks-English_%C2%B7_Deutsch_%C2%B7_Espa%C3%B1ol-286ebc" alt="In English, German and Spanish"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-286ebc" alt="MIT license"></a>
 
@@ -28,27 +31,42 @@ and keeps every application on track. It runs on your own computer: no account, 
 
 ## Quick start
 
-You need [Python 3.11 or newer](https://www.python.org/downloads/). That's all: there are no packages to install, nothing to build and no database to set up.
+Download it, open it, and that's all: there's nothing else to install.
+
+| On | Get | Then |
+|---|---|---|
+| **macOS** 11 or newer | [Listlark-macOS.dmg](https://github.com/dirualv/listlark/releases/latest/download/Listlark-macOS.dmg) | Open it, and drag Listlark to Applications |
+| **Windows** 10 or 11 | [Listlark-Windows.exe](https://github.com/dirualv/listlark/releases/latest/download/Listlark-Windows.exe) | Run it. It doesn't need an administrator |
+| **Linux** (x86-64) | [Listlark-Linux.tar.gz](https://github.com/dirualv/listlark/releases/latest/download/Listlark-Linux.tar.gz) | Unpack it and run `./Listlark/listlark`, which adds it to your applications menu |
+
+A short guide asks what you're looking for. At the end, press **Find jobs now**. It can take around ten minutes, and you can keep using Listlark in the meantime.
+
+> [!IMPORTANT]
+> **The first time, your computer will warn you.** Listlark isn't signed with a paid developer certificate, so macOS and Windows can't tell who made it. To open it anyway:
+>
+> - **macOS**: close the warning, open System Settings › Privacy & Security, scroll down, press **Open Anyway** next to Listlark and type your password.
+> - **Windows**: press **More info**, then **Run anyway**.
+>
+> Only do this with a file you downloaded from this page. If you'd rather not, [run it from the code](#run-it-from-the-code).
+
+Listlark opens in a window of its own if you have Chrome, Edge, Brave, Vivaldi or Chromium. Otherwise it opens in a tab of your usual browser.
+
+Closing the window doesn't stop it: it keeps running in the background until you log out. In **Settings › General** you can quit it, or have it **start with your computer** so it finds new jobs without you opening it. To update, download the new version and open it; your data stays where it is.
+
+### Run it from the code
+
+This way you need [Python 3.11 or newer](https://www.python.org/downloads/), and nothing else: there are no packages to install, nothing to build and no database to set up.
 
 ```bash
 git clone https://github.com/dirualv/listlark.git
 cd listlark
 ```
 
-| On | Start it with |
-|---|---|
-| **macOS** | A double-click on `Listlark.command` |
-| **Windows** | A double-click on `Listlark.bat` |
-| **Linux** | `./listlark.sh` |
+Then double-click `Listlark.command` on macOS or `Listlark.bat` on Windows, or run `./listlark.sh` on Linux. Your browser opens at `http://127.0.0.1:8765`.
 
-Your browser opens at `http://127.0.0.1:8765`, and a short guide asks what you're looking for. At the end, press **Find jobs now**. It can take around ten minutes, and you can keep using Listlark in the meantime.
+The first time, the launcher asks whether Listlark should **start by itself** from then on, without a terminal window. Say yes and you never need the launcher again.
 
-Prefer an app to a browser tab? Install Listlark from Chrome or Edge (the install icon in the address bar) or from Safari (File › Add to Dock), and it gets its own icon and window. Listlark still has to be running for that window to work.
-
-The first time, the launcher asks whether Listlark should **start by itself** from then on, without a terminal window. Say yes and you never need the launcher again. You can change your mind later with the [`service` commands](#development).
-
-> [!TIP]
-> If you downloaded the ZIP instead, macOS may block the launcher the first time. Allow it in System Settings › Privacy & Security, or start Listlark from the Terminal with `python3 -m listlark`.
+You can also give that page its own icon and window: install it from Chrome or Edge (the install icon in the address bar) or from Safari (File › Add to Dock).
 
 ## Features
 
@@ -172,7 +190,7 @@ The last column needs an engine that can search the web.
 
 ## Good to know
 
-- **It's young.** This is version 0.1.0, built and used on macOS. The Windows and Linux launchers, and starting by itself there, haven't been tried on real computers yet. If you try one, please [say how it went](https://github.com/dirualv/listlark/issues).
+- **It's young.** This is version 0.1.0, built and used on macOS. The downloads for Windows and Linux are tried automatically on GitHub's computers, but nobody has used them at home yet. If you try one, please [say how it went](https://github.com/dirualv/listlark/issues).
 - **It isn't the best fit for every field.** The free sources bring very little from law firms, schools or the public sector. For those, LinkedIn's search or its alert emails may bring more, and you can still track any application by hand.
 - **It doesn't apply for you.** It finds, sorts and reminds. The applications are yours.
 - **AI gets things wrong.** Use the scores to decide what to read first, and read the posting before ruling a job out.
@@ -186,6 +204,7 @@ The server uses only Python's standard library, and the page is plain JavaScript
 ```
 listlark/   the server: job sources, sync, AI, mail and schedule
 web/        the page, with its languages in web/js/i18n
+packaging/  what makes the downloads for macOS, Windows and Linux
 tests/      the server's tests, and the page's in tests/js
 ```
 
@@ -209,6 +228,7 @@ python3 -m listlark --data-dir ~/listlark-test --port 8766
 | Command | What it does |
 |---|---|
 | `python3 -m listlark` | Start Listlark |
+| `python3 -m listlark open` | Start it in the background if it isn't running, and show its window (what the downloads do) |
 | `python3 -m listlark check` | Say whether it can run here, and what to do if it can't |
 | `python3 -m listlark paths` | Show where your settings, data and logs are |
 | `python3 -m listlark service install` | Start it by itself from now on, without a window. Run it again after updating Listlark |
@@ -217,7 +237,9 @@ python3 -m listlark --data-dir ~/listlark-test --port 8766
 
 On Windows, write `py` instead of `python3`. Starting by itself works on macOS, on Linux with systemd, and on Windows with the Python from python.org (the one from the Microsoft Store can't do it).
 
-Two packages are optional: `pypdf`, to read a CV in PDF on your computer, and `anthropic`, to use the Anthropic API. The page and `python3 -m listlark check` give you the command to install each one.
+Two packages are optional: `pypdf`, to read a CV in PDF on your computer (the downloads have it), and `anthropic`, to use the Anthropic API. The page and `python3 -m listlark check` give you the command to install each one.
+
+To make the download for the system you're on, run `python3 packaging/build.py` (on Windows it needs [Inno Setup 6](https://jrsoftware.org/isinfo.php)). A tag such as `v0.1.0` makes the three of them on GitHub, tries them and leaves them in a draft release.
 
 </details>
 
