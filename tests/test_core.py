@@ -1117,7 +1117,7 @@ class RepositoryTest(DataDirCase):
         return answer.stdout.decode("utf-8").split("\0")[:-1]
 
     def package_files(self):
-        files = [p.relative_to(self.ROOT).as_posix() for top in ("listlark", "web", "tests", "packaging", ".github")
+        files = [p.relative_to(self.ROOT).as_posix() for top in ("listlark", "web", "site", "tests", "packaging", ".github")
                  for p in (self.ROOT / top).rglob("*") if p.is_file() and "__pycache__" not in p.parts]
         return [name for name in files if not name.endswith(".DS_Store")] + [
             "config.example.json", "secrets.example.json", ".gitignore", ".gitattributes", *LAUNCHERS]
@@ -1212,7 +1212,8 @@ class RepositoryTest(DataDirCase):
                        "tests/output.txt", "tests/dump.sqlite",
                        "tests/fixtures/offers/real.txt", "tests/fixtures/photo.jpg", "tests/fixtures/alert.eml",
                        "tests/notes.md", "listlark/server/key.pem", "packaging/key.p12", "packaging/certificate.pfx",
-                       "packaging/sign.py", "packaging/dist/Listlark-macOS.dmg", "dist/Listlark-Windows.exe",
+                       "packaging/sign.py", "site/notes.html", "site/data.json", "site/photo.png",
+                       "site/img/desktop.webp", "site/img/photo.png", "site/js/page.js", "packaging/dist/Listlark-macOS.dmg", "dist/Listlark-Windows.exe",
                        "build/downloads/python.tar.gz"]
         self.assertEqual(sorted(set(other_kinds) - set(self.ignored(other_kinds))), [])
         # The tests of the page's own code are JavaScript: taken in their folder, and nowhere else under tests/
