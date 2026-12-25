@@ -59,7 +59,7 @@ class BundleTest(DataDirCase):
     def test_every_system_starts_it_with_that_one(self):
         self.came_with()
         python = service_macos.app_dir() / "python"
-        with mock.patch.object(bundle.os, "name", "posix"):
+        with mock.patch.object(bundle, "os", types.SimpleNamespace(name="posix")):
             self.assertEqual({service_macos.python3(), service_linux.python3()}, {str(python / "bin" / "python3")})
         with mock.patch.object(bundle, "os", types.SimpleNamespace(name="nt")):
             self.assertEqual(service_windows.pythonw(), str(python / "pythonw.exe"))
@@ -377,7 +377,8 @@ class MacSwitchTest(ServiceCase):
     def test_on_and_off_without_touching_what_runs(self):
         service_macos.enable()
         self.assertEqual(self.written(), service_macos.plist(PORT))
-        self.assertTrue(service_macos.serves_this_folder())
+        with mock.patch.object(service_macos, "available", return_value=True):      # also where the tests run elsewhere
+            self.assertTrue(service_macos.serves_this_folder())
         self.assertTrue((service_macos.app_dir() / "listlark" / "__init__.py").is_file())
         service_macos.disable()
         self.assertFalse(service_macos.is_installed())
