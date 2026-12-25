@@ -17,11 +17,10 @@ it writes to the registry only it can see, so Windows would never start anything
 """
 
 import os
-import subprocess
 import sys
 from pathlib import Path
 
-from . import paths, service_login, service_macos
+from . import bundle, service_login, service_macos
 from .errors import ListlarkError
 
 try:
@@ -32,8 +31,6 @@ except ImportError:             # any other system
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 NAME = "Listlark"
 MAX_COMMAND = 260               # what Windows takes in an entry of that key
-# On its own: not in the console of the window that installs it, which can then be closed
-ON_ITS_OWN = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
 
 
 def available():
@@ -41,7 +38,10 @@ def available():
 
 
 def pythonw():
-    """The Python without a window that goes with the one running this."""
+    """The Python without a window that goes with the one running this; if Listlark came with its own, that one."""
+    own = bundle.python_of(service_macos.app_dir(), window=False)
+    if own:
+        return own
     if "\\windowsapps\\" in f"{sys.base_prefix}\\{sys.executable}".lower():
         raise ListlarkError("service_store_python")
     found = Path(sys.executable).with_name("pythonw.exe")
@@ -63,19 +63,28 @@ def is_installed():
     return _entry() is not None
 
 
-def stop():
-    """Ask the server in the background to end. One started by hand, or that uses another data folder, does not."""
-    from .schedule import trigger
+def serves_this_folder():
+    """Is it installed, and for the data folder in use?"""
+    return f'"{service_login.starter()}"' in (_entry() or "")
 
-    ports = [service_login.running_port()]
+
+def enable():
+    """Have it start from the next login on, without touching the server that runs now."""
+    service_login.prepare()
+    register()
+
+
+def disable():
+    """The opposite of `enable`: what runs now goes on until the session ends."""
     try:
-        ports.append(service_macos.port())
-    except ListlarkError:                        # the one in the settings is not a port: nothing listens there
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as key:
+            winreg.DeleteValue(key, NAME)
+    except FileNotFoundError:
         pass
-    for number in dict.fromkeys(filter(None, ports)):
-        # The key only goes to a Listlark: another program may have the port by now
-        if service_macos.responds(number):
-            trigger.ask(number, route=trigger.STOP_ROUTE, timeout=10, attempts=1)
+
+
+def stop():
+    service_login.stop_running()
 
 
 def register():
@@ -88,8 +97,7 @@ def register():
 
 
 def start():
-    subprocess.Popen([pythonw(), str(service_login.starter())], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                     stderr=subprocess.DEVNULL, cwd=str(paths.data_dir()), creationflags=ON_ITS_OWN)
+    service_login.spawn(pythonw())
 
 
 def install():
@@ -101,11 +109,7 @@ def install():
 def uninstall():
     """Remove the entry and the copy of the code. Settings and data are not touched."""
     stop()
-    try:
-        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as key:
-            winreg.DeleteValue(key, NAME)
-    except FileNotFoundError:
-        pass
+    disable()
     service_login.remove_app()
 
 

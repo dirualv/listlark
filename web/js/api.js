@@ -254,6 +254,22 @@ export function testNotice(language) {
   return post(`${V1}/schedule/notice-test`, { language });
 }
 
+/** How Listlark runs on this computer: { available: it can start by itself here, enabled: it does, can_quit: this page
+ *  can end it (it runs in the background until the session ends) }. */
+export function getService() {
+  return request(`${V1}/service`);
+}
+
+/** Have it start by itself from the next login on, or no longer. Returns how it runs, as getService(). */
+export function changeService(enabled) {
+  return send('PUT', `${V1}/service`, { enabled });
+}
+
+/** End the server: nothing of the page works after this. */
+export function quitServer() {
+  return post(`${V1}/service/quit`, {});
+}
+
 /** The countries the user can say they live in, named and sorted in `language`: { countries: [{ code, name,
  *  region }] }. */
 export function getCountries(language) {

@@ -70,13 +70,14 @@ class WhichSystemTest(unittest.TestCase):
 
     def test_the_same_functions_everywhere(self):
         for system in (service_macos, service_linux, service_windows):
-            for name in ("available", "install", "uninstall", "is_installed", "status"):
+            for name in ("available", "install", "uninstall", "is_installed", "status", "serves_this_folder", "enable",
+                         "disable"):
                 self.assertTrue(callable(getattr(system, name)), (system.__name__, name))
 
 
 # ---------- Linux ----------
 
-class LinuxTest(DataDirCase):
+class LinuxCase(DataDirCase):
     def setUp(self):
         super().setUp()
         quiet_log(self)
@@ -100,6 +101,8 @@ class LinuxTest(DataDirCase):
             self.running = True
         return subprocess.CompletedProcess(command, code, "", errors)
 
+
+class LinuxTest(LinuxCase):
     def test_the_unit(self):
         program = self.data_dir.resolve() / "app" / "listlark_background.py"
         self.assertEqual(service_linux.unit().splitlines(), [
@@ -295,14 +298,17 @@ class WindowsTest(WindowsCase):
         self.assertEqual(self.registry.values, {})
 
     def test_what_is_started_is_on_its_own(self):
-        with mock.patch.object(service_windows.subprocess, "Popen") as popen:
+        with mock.patch.object(service_login.subprocess, "Popen") as popen, \
+                mock.patch.dict(os.environ, {"PYTHONHOME": "/odd", "PYTHONPATH": "/odd"}):
             service_windows.start()
         command, options = popen.call_args.args[0], popen.call_args.kwargs
         self.assertEqual(command, [str(self.python.with_name("pythonw.exe")), str(service_login.starter())])
         self.assertEqual({options[name] for name in ("stdin", "stdout", "stderr")}, {subprocess.DEVNULL})
-        self.assertEqual(options["creationflags"], service_windows.ON_ITS_OWN)
+        self.assertEqual([name for name in options["env"] if name.startswith("PYTHON")], [],
+                         "the Python of whoever starts it is not its own")
+        self.assertEqual(options["creationflags"], service_login.ON_ITS_OWN)
         if os.name == "nt":
-            self.assertEqual(service_windows.ON_ITS_OWN, 0x208)
+            self.assertEqual(service_login.ON_ITS_OWN, 0x208)
 
     def test_the_key_only_goes_to_a_listlark(self):
         """The port the last one left written may be another program's by now."""
@@ -406,7 +412,12 @@ class BackgroundTest(DataDirCase):
         with mock.patch.object(runner, "scheduler_running", return_value=True):
             self.assertEqual(runner.how_it_runs(), "while_open")
             with mock.patch.object(service_login, "_background", True):
-                self.assertEqual(runner.how_it_runs(), "service")
+                for installed, how in ((True, "service"), (False, "while_open")):
+                    system = types.SimpleNamespace(serves_this_folder=lambda answer=installed: answer)
+                    with mock.patch.object(service, "here", return_value=system):
+                        self.assertEqual(runner.how_it_runs(), how)
+                with mock.patch.object(service, "here", return_value=None):
+                    self.assertEqual(runner.how_it_runs(), "while_open", "the downloaded program")
 
     def test_the_port_it_leaves_written(self):
         self.addCleanup(service_login.ended)
@@ -420,9 +431,9 @@ class BackgroundTest(DataDirCase):
             self.assertIsNone(service_login.running_port(), odd)
 
 
-class ForRealTest(WindowsCase):
-    """The way of Windows from end to end, with this Python in the place of pythonw.exe and a dictionary in the place
-    of the registry: everything else is the real thing, on a free port and with an empty data folder."""
+class ForRealCase(WindowsCase):
+    """With this Python in the place of pythonw.exe and a dictionary in the place of the registry: everything else is
+    the real thing, on a free port and with an empty data folder."""
 
     def setUp(self):
         super().setUp()
@@ -437,7 +448,8 @@ class ForRealTest(WindowsCase):
         def start(*args, **options):
             self.processes.append(real(*args, **options))
             return self.processes[-1]
-        replace(self, service_windows, "subprocess", types.SimpleNamespace(Popen=start, DEVNULL=subprocess.DEVNULL))
+        replace(self, service_login, "subprocess", types.SimpleNamespace(Popen=start, DEVNULL=subprocess.DEVNULL))
+        replace(self, service, "here", lambda: service_windows)
         self.addCleanup(self.end)
 
     def end(self):
@@ -445,6 +457,10 @@ class ForRealTest(WindowsCase):
             if process.poll() is None:
                 process.kill()
             process.wait(10)
+
+
+class ForRealTest(ForRealCase):
+    """The way of Windows from end to end."""
 
     def settings(self, port):
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/v1/settings", timeout=10) as answer:
@@ -454,7 +470,8 @@ class ForRealTest(WindowsCase):
         self.assertEqual(service_windows.install(), self.port)
         self.assertTrue(service_windows.is_installed())
         self.assertEqual(service_login.running_port(), self.port)
-        self.assertEqual(self.settings(self.port)["schedule"]["how"], "service")
+        # The registry of this test is not the one that process sees: it runs, and nothing starts it by itself
+        self.assertEqual(self.settings(self.port)["schedule"]["how"], "while_open")
 
         # Again: the first one ends by itself, and another takes its place
         service_windows.install()

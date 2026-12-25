@@ -41,9 +41,10 @@ import * as curriculum from '../settings/curriculum.js';
 import * as meters from '../settings/meters.js';
 import * as schedule from '../settings/schedule.js';
 import * as replies from '../settings/replies.js';
+import * as startup from '../settings/startup.js';
 
 // The parts that see to their own clicks, changes, typing and forms: each one says whether the event was its own
-const PARTS = [profile, roles, whereToWork, search, connections, schedule, engine, curriculum, meters, replies];
+const PARTS = [profile, roles, whereToWork, search, connections, schedule, engine, curriculum, meters, replies, startup];
 const handled = (name, event) => PARTS.some(part => part[name]?.(event) === true);
 
 export const GROUP_TITLES = { general: 'settings.group.general', you: 'settings.group.you', search: 'settings.group.search', sources: 'settings.group.sources', ai: 'settings.group.ai', data: 'settings.group.data' };
@@ -201,7 +202,7 @@ function follow(element, block) {
 // ---------- drawing ----------
 
 // A widget: one topic, a white card of its own. `size`: "wide" (across both columns) or "side" (down the right of
-// the first three rows: the list of keys of General)
+// the rows of the short ones: the list of keys of General)
 function widget(content, size = '') {
   return html`<div class="widget${size ? ' ' + size : ''}">${content}</div>`;
 }
@@ -215,7 +216,7 @@ function navigation() {
 
 function widgets(group) {
   switch (group) {
-    case 'general': return html`${widget(languagePart())}${widget(themePart())}${widget(goalPart())}${widget(shortcutsPart(), 'side')}`;
+    case 'general': return html`${widget(languagePart())}${widget(themePart())}${widget(goalPart())}${widget(startup.section())}${widget(shortcutsPart(), 'side')}`;
     case 'you': return html`${widget(profile.personalSection(), 'wide')}${widget(curriculum.cvSection())}${widget(profile.phrasesSection())}${widget(curriculum.profileSection(), 'wide')}`;
     case 'search': return html`${widget(roles.section(), 'wide')}${widget(whereToWork.section())}${widget(search.salarySection())}${widget(search.ageSection())}${widget(search.englishSection())}`;
     case 'sources': {
@@ -247,6 +248,7 @@ function paintGroup() {
     case 'general':
       $('#set-language').value = data.settings.language;
       paintTheme();
+      asking.push(startup.paint());
       break;
     case 'you':
       profile.paint();

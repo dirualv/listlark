@@ -15,7 +15,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import service_login, service_macos
+from . import bundle, service_login, service_macos
 from .errors import ListlarkError
 
 UNIT = "listlark.service"
@@ -35,7 +35,10 @@ def unit_file():
 def python3():
     """The Python that is running this, by the name that will still be there when the system changes it for a newer
     one ("python3", not "python3.12") if it has one. The one of a virtual environment is kept as it is: it is the one
-    with the user's packages."""
+    with the user's packages. If Listlark came with its own, that one."""
+    own = bundle.python_of(service_macos.app_dir())
+    if own:
+        return own
     if sys.prefix == sys.base_prefix:
         for candidate in USUAL_PYTHONS:
             try:
@@ -82,6 +85,27 @@ def _must(*arguments):
 
 def is_installed():
     return unit_file().exists()
+
+
+def serves_this_folder():
+    """Is the service installed, and for the data folder in use?"""
+    try:
+        return quoted(str(service_login.starter())) in unit_file().read_text("utf-8")
+    except (OSError, ValueError):
+        return False
+
+
+def enable():
+    """Have it start from the next login on, without touching the server that runs now."""
+    service_login.prepare()
+    register()
+
+
+def disable():
+    """The opposite of `enable`: what runs now goes on until the session ends."""
+    _systemctl("disable", UNIT)
+    unit_file().unlink(missing_ok=True)
+    _systemctl("daemon-reload")
 
 
 def stop():

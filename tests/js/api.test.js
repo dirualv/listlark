@@ -129,6 +129,15 @@ test('the sample notice goes with the language of the page, and where there is n
     && error.data.channel === 'none' && error.message === 'Este ordenador no puede mostrar avisos de Listlark');
 });
 
+test('how Listlark starts is asked, changed and ended on its own route', async () => {
+  const now = { available: true, enabled: true, can_quit: true };
+  const asked = pretend({ 'GET /api/v1/service': [200, { ...now, enabled: false }], 'PUT /api/v1/service': [200, now], 'POST /api/v1/service/quit': [202, { outcome: 'stopping' }] });
+  assert.equal((await api.getService()).enabled, false);
+  assert.deepEqual(await api.changeService(true), now);
+  await api.quitServer();
+  assert.deepEqual(asked.map(({ method, body }) => [method, body]), [['GET', null], ['PUT', { enabled: true }], ['POST', {}]]);
+});
+
 test('a batch paid per use that must be confirmed (again) comes back with its new estimate', async () => {
   const estimate = { offers: 3, companies: 1, cost: 0.12, token: 'new' };
   pretend({ 'POST /api/v1/assessment/start': [409, { error: { code: 'ai_estimate_changed', params: {} }, estimate }] });

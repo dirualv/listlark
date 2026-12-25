@@ -83,13 +83,14 @@ AI_CODES = ["ai_engine_missing", "ai_timeout", "ai_engine_failed_to_start", "ai_
 OTHER_CODES = ["no_roles", "sync_already_running", "no_recent_offers", "no_sources", "apify_token_missing",
                "mail_account_missing", "location_profile_invalid", "config_unreadable", "file_unreadable", "missing_url",
                "reader_unexpected", "store_conflict", "bad_request", "forbidden", "not_found", "unexpected",
-               "only_paid_sources", "notifications_unavailable", "replies_disabled", "replies_no_mailbox"]
+               "only_paid_sources", "notifications_unavailable", "replies_disabled", "replies_no_mailbox",
+               "service_unavailable", "service_change_failed", "service_not_in_background"]
 API_CODES = READ_CODES + APIFY_CODES + MAIL_CODES + AI_CODES + OTHER_CODES
 # Codes that never reach the page: they stay inside a sync, or are for the command line (the route of the macOS job
 # answers only that command)
 INNER_CODES = ["wellfound_blocked", "logo_page_unreadable", "service_bad_port", "service_port_busy",
                "service_rejected", "service_not_responding", "schedule_rejected", "schedule_disabled",
-               "schedule_already_running", "service_store_python", "service_no_pythonw", "service_not_in_background"]
+               "schedule_already_running", "service_store_python", "service_no_pythonw"]
 # The job sites an offer can be from
 SITES = ["ashby", "greenhouse", "joppy", "lever", "linkedin", "personio", "recruitee", "rippling", "wellfound",
          "workable"]
@@ -240,8 +241,10 @@ class RouteTableTest(ApiCase):
         self.assertEqual(sorted(api_schedule_v1.routes()), [("POST", "/api/v1/schedule/notice-test"),
                                                             ("POST", "/api/v1/schedule/run")])
         self.assertLessEqual(set(api_schedule_v1.routes()), set(api_v1.routes()))
-        # the one `listlark service` calls on Windows, never the page
-        self.assertEqual(list(api_service_v1.routes()), [("POST", "/api/v1/service/stop")])
+        # the last one is for `listlark service` and the downloaded program, never for the page
+        self.assertEqual(list(api_service_v1.routes()), [
+            ("GET", "/api/v1/service"), ("PUT", "/api/v1/service"), ("POST", "/api/v1/service/quit"),
+            ("POST", "/api/v1/service/stop")])
         self.assertLessEqual(set(api_service_v1.routes()), set(api_v1.routes()))
         self.assertEqual(sorted(api_replies_v1.routes()), sorted([
             ("GET", "/api/v1/replies"), ("PUT", "/api/v1/replies"), ("POST", "/api/v1/replies/read"),
@@ -1742,7 +1745,8 @@ class GuardsTest(ServerCase):
     this computer, may read anything or start anything."""
 
     READING = ("/api/v1/sync", "/api/v1/offers", "/api/v1/sources", "/api/v1/scoring", "/api/v1/store",
-               "/api/v1/store/tracking-notes-v1", "/api/v1/settings", "/api/v1/countries", "/api/v1/replies")
+               "/api/v1/store/tracking-notes-v1", "/api/v1/settings", "/api/v1/countries", "/api/v1/replies",
+               "/api/v1/service")
     KEY = "tracking-notes-v1"
 
     def setUp(self):
@@ -1751,8 +1755,9 @@ class GuardsTest(ServerCase):
         self.write_last_sync(an_offer())
         for target in ("listlark.sync.run", "listlark.scoring.runner.launch", "listlark.sources.apify.call",
                        "listlark.sources.email_alerts.search", "listlark.offers.reader.read",
-                       "listlark.schedule.runner.start", "listlark.schedule.notify.send",
-                       "listlark.replies.mailbox.test", "listlark.replies.runner.start"):
+                       "listlark.schedule.runner.start", "listlark.schedule.notify.send", "listlark.replies.mailbox.test",
+                       "listlark.replies.runner.start", "listlark.service_macos.enable", "listlark.service_linux.enable",
+                       "listlark.service_windows.enable", "listlark.server.app.stop_soon"):
             patcher = mock.patch(target, side_effect=AssertionError(f"a refused request reached {target}"))
             patcher.start()
             self.addCleanup(patcher.stop)
@@ -1769,6 +1774,7 @@ class GuardsTest(ServerCase):
                                              "sources": {"google_apify": {"enabled": True}}}),
                 # the route of the macOS job: refused before its key is even looked at
                 ("POST", "/api/v1/schedule/run", {}), ("POST", "/api/v1/service/stop", {}),
+                ("PUT", "/api/v1/service", {"enabled": True}), ("POST", "/api/v1/service/quit", {}),
                 # the sample notice of the settings page: nothing is shown, and the language is not kept
                 ("POST", "/api/v1/schedule/notice-test", {"language": "de"}),
                 # the replies of employers: switched on, read now, taken by the page, and a mailbox of their own

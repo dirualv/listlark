@@ -12,14 +12,19 @@ A server that runs this way keeps the times of the automatic sync with its own c
 and leaves its port in `work/background.port`, so it can be asked to stop even after the port in the settings has
 been changed.
 
+The program that is downloaded (`listlark.opening`) runs in the same way, without telling the system anything
+(`launch`): until the session ends, or until the user closes it in the settings page.
+
 Failures are ListlarkError with the codes of `listlark.service_macos`: `service_bad_port`, `service_port_busy` (port),
 `service_rejected` (detail) and `service_not_responding` (log).
 """
 
-import shutil
+import os
+import subprocess
+import sys
 import time
 
-from . import config, jsonstore, paths, service_macos
+from . import bundle, config, jsonstore, paths, service_macos
 from .errors import ListlarkError
 
 STARTER = "listlark_background.py"
@@ -46,6 +51,8 @@ end(main(["run", "--background", "--data-dir", data]))
 PAUSE = 0.25            # seconds between looks at the port
 UNTIL_FREE = 5          # seconds a server that was told to stop is given
 UNTIL_ANSWER = 20       # and one that was told to start
+# Windows: not in the console of the window that starts it, which can then be closed
+ON_ITS_OWN = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
 
 _background = False
 
@@ -103,6 +110,62 @@ def _until(happens, seconds):
     return True
 
 
+def stop_running():
+    """Ask the server in the background to end. One started by hand, or that uses another data folder, does not."""
+    from .schedule import trigger
+
+    ports = [running_port()]
+    try:
+        ports.append(service_macos.port())
+    except ListlarkError:                        # the one in the settings is not a port: nothing listens there
+        pass
+    for number in dict.fromkeys(filter(None, ports)):
+        # The key only goes to a Listlark: another program may have the port by now
+        if service_macos.responds(number):
+            trigger.ask(number, route=trigger.STOP_ROUTE, timeout=10, attempts=1)
+
+
+def prepare():
+    """The copy of the code, and the file that starts it. Nothing is replaced under a server that runs from it."""
+    service_macos.copy_app()
+    starter().write_text(STARTER_TEXT, "utf-8")
+    paths.ensure_private_dir(paths.logs_dir())
+
+
+def spawn(python):
+    """Start it now, on its own: it goes on when whoever starts it ends."""
+    clean = {name: value for name, value in os.environ.items() if not name.startswith("PYTHON")}
+    subprocess.Popen([python, str(starter())], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                     stderr=subprocess.DEVNULL, cwd=str(paths.data_dir()), env=clean, creationflags=ON_ITS_OWN,
+                     start_new_session=True)
+
+
+class Unregistered:
+    """In the place of a system: runs until the session ends, and the system is told nothing."""
+
+    @staticmethod
+    def stop():
+        if service_macos.still_loaded():        # it was switched off in the settings page, in this session
+            service_macos.stop()
+        stop_running()
+
+    @staticmethod
+    def register():
+        pass
+
+    @staticmethod
+    def start():
+        if os.name == "nt":
+            from . import service_windows
+            return spawn(service_windows.pythonw())
+        return spawn(bundle.python_of(service_macos.app_dir()) or sys.executable)
+
+
+def launch():
+    """Start Listlark in the background, in the place of the one that runs there now if there is one. Returns the port."""
+    return install(Unregistered)
+
+
 def install(system):
     """Install the service, or update it, and start it now. `system` has `stop()`, `register()` and `start()`.
     Returns the port it listens on."""
@@ -111,9 +174,7 @@ def install(system):
     if not _until(lambda: not service_macos.port_in_use(number), UNTIL_FREE):
         raise ListlarkError("service_port_busy", port=number)
     try:
-        service_macos.copy_app()
-        starter().write_text(STARTER_TEXT, "utf-8")
-        paths.ensure_private_dir(paths.logs_dir())
+        prepare()
         system.register()
         system.start()
     except OSError as e:
@@ -125,5 +186,5 @@ def install(system):
 
 def remove_app():
     """The copy of the code. Settings and data are not touched."""
-    shutil.rmtree(service_macos.app_dir(), ignore_errors=True)
+    service_macos.remove_copy()
     port_file().unlink(missing_ok=True)
