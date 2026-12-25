@@ -89,7 +89,9 @@ class Listlark:
 
     def run(self, *arguments, code=None):
         command = [self.python(), "-s", *(["-c", code] if code else ["-m", "listlark", *arguments])]
-        return subprocess.run(command, cwd=self.data / "app", env=self.environment, capture_output=True, text=True,
+        # What it says is read here, and Windows would write it in the encoding of its language
+        environment = {**self.environment, "PYTHONIOENCODING": "utf-8"}
+        return subprocess.run(command, cwd=self.data / "app", env=environment, capture_output=True, text=True,
                               encoding="utf-8", timeout=120)
 
     def logs(self):
@@ -209,7 +211,8 @@ def main():
         if args.with_the_system:
             by_itself(listlark)
         if sys.platform == "win32":
-            subprocess.run([program / "unins000.exe", "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], check=True)
+            subprocess.run([program / "unins000.exe", "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], check=True,
+                           env=listlark.environment, timeout=300)
             wait_for(lambda: listlark.ask("/api/health") is None, "it goes on after it was uninstalled")
             wait_for(lambda: not (program / "python").exists(), "uninstalling it leaves its files")
             check((listlark.data / "config.json").is_file(), "uninstalling it took the data")
