@@ -1,0 +1,46 @@
+# The page where people download Listlark (site/), published at https://dirualv.github.io/listlark/ as it is in main: its
+# files are what is served, and nothing is made here. It needs GitHub Pages switched on, with "GitHub Actions" as the
+# source (Settings › Pages).
+#
+# As in tests.yml, each action is pinned to its commit and what fails is a warning: the page that was there goes on.
+name: Download page
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/site.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site
+  cancel-in-progress: false             # one that is being published is left to finish
+
+jobs:
+  publish:
+    name: Publish it
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+      - id: publish
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Warn if it was not published
+        if: ${{ steps.publish.outcome != 'success' }}
+        run: echo "::warning title=The download page was not published::Is GitHub Pages switched on, with GitHub Actions as the source?"

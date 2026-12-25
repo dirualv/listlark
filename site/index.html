@@ -1,0 +1,249 @@
+<!doctype html>
+<!-- The page where people who don't use a terminal download Listlark: https://dirualv.github.io/listlark/
+
+     It is these files and nothing else: no build step, nothing loaded from another site and nothing that follows
+     anybody (the policy below makes the browser see to it). page.js puts it in the language of whoever opens it and
+     offers the program for their computer; without it the page is complete, in English. The texts are in texts.js. -->
+<html lang="en" data-os="mac">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title data-t="title">Listlark: a private organizer for your job search</title>
+<meta name="description" content="Listlark finds new jobs at thousands of companies, leaves out the ones that aren’t for you and keeps every application on track. Free, on your own computer and with no account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dirualv.github.io/listlark/">
+<meta property="og:title" content="Job hunting is a second job. Listlark does the boring half.">
+<meta property="og:description" content="Free, on your own computer and with no account. For macOS, Windows and Linux.">
+<meta property="og:image" content="https://dirualv.github.io/listlark/img/summary-en-light.webp">
+<link rel="canonical" href="https://dirualv.github.io/listlark/">
+<link rel="alternate" hreflang="en" href="https://dirualv.github.io/listlark/?lang=en">
+<link rel="alternate" hreflang="de" href="https://dirualv.github.io/listlark/?lang=de">
+<link rel="alternate" hreflang="es" href="https://dirualv.github.io/listlark/?lang=es">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="page.css">
+<link rel="modulepreload" href="texts.js">
+<script type="module" src="page.js" blocking="render"></script>    <!-- so that it is not seen in English first -->
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true"><defs>
+  <g id="lark">
+    <path fill="#D96B4B" d="M205 28L247.4 47.1C250.3 48.4 250.5 51.8 247.7 53.3L211 73Z"/>
+    <path fill-rule="evenodd" d="M217 54C217 123.8 176.95 174 124.3 174C94 174 71.8 158.7 57.8 137.5H23.7A12.5 12.5 0 0 1 23.7 112.5H53C85.9 112.5 105.3 101.4 117.1 85.5C118.1 84.2 117.1 83.4 115.8 84.3C99.4 95.7 79.9 100 52 100H12.5A12.5 12.5 0 0 1 12.5 75H73C93.5 75 103 66.8 112.8 46.7C126.4 18.7 148.2 6 172 6C198.9 6 217 26 217 54ZM182.8 33A12.7 12.7 0 1 0 182.8 58.4A12.7 12.7 0 1 0 182.8 33Z"/>
+  </g>
+  <g id="folder">
+    <path fill="#5fb0ea" d="M4 10a7 7 0 0 1 7-7h18a6 6 0 0 1 4.600 2.200L38 11h33a7 7 0 0 1 7 7v38a7 7 0 0 1-7 7H11a7 7 0 0 1-7-7z"/>
+    <path fill="#8accf6" d="M4 23a6 6 0 0 1 6-6h62a6 6 0 0 1 6 6v33a7 7 0 0 1-7 7H11a7 7 0 0 1-7-7z"/>
+    <path fill="none" stroke="#3d8fcb" stroke-width="4" stroke-linecap="round" d="M41 28l-11 22M41 28l11 22M33 43h16"/>
+  </g>
+  <path id="down" d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>
+  <path id="tick" d="M5 12.500l4.500 4.500L19 7.500"/>
+  <path id="plus" d="M12 5v14M5 12h14"/>
+</defs></svg>
+
+<header><div class="wrap">
+  <a class="brand" href="#top" aria-label="Listlark"><svg width="188" height="38" viewBox="0 0 890 180" aria-hidden="true">
+      <path fill="#D96B4B" d="M205 28L247.4 47.1C250.3 48.4 250.5 51.8 247.7 53.3L211 73Z"/>
+      <path fill-rule="evenodd" d="M217 54C217 123.8 176.95 174 124.3 174C94 174 71.8 158.7 57.8 137.5H23.7A12.5 12.5 0 0 1 23.7 112.5H53C85.9 112.5 105.3 101.4 117.1 85.5C118.1 84.2 117.1 83.4 115.8 84.3C99.4 95.7 79.9 100 52 100H12.5A12.5 12.5 0 0 1 12.5 75H73C93.5 75 103 66.8 112.8 46.7C126.4 18.7 148.2 6 172 6C198.9 6 217 26 217 54ZM182.8 33A12.7 12.7 0 1 0 182.8 58.4A12.7 12.7 0 1 0 182.8 33Z"/>
+      <g transform="translate(24)">
+        <path d="M287 34H300Q305 34 305 39V131Q305 133 307 133H351Q356 133 356 138V148Q356 153 351 153H287Q282 153 282 148V39Q282 34 287 34Z"/>
+        <circle cx="380.25" cy="38" r="13.6"/>
+        <rect x="369" y="63" width="22.5" height="90" rx="4.6"/>
+        <path d="M442.9 61C455.1 61 466.6 64.8 474.3 70.7C477 72.8 477.1 75 475.4 77.7L470.8 84.9C469 87.6 466.8 87.8 464 86.1C457 81.9 449.4 79.1 442.4 79.1C434.8 79.1 429.9 82.4 429.9 87.6C429.9 93.4 435.9 95.7 448.9 98.8C468.6 103.5 479 110.6 479 126.3C479 143.9 464.3 155 442.2 155C428.8 155 415.7 150.7 406.5 143.5C404.2 141.7 403.9 139.3 405.5 136.8L410.5 129.5C412.2 127 414.5 126.6 417.1 128.3C425.6 133.9 434 136.8 442.7 136.8C451.7 136.8 456.9 133.3 456.9 127.9C456.9 122.2 451 119.5 437.9 116.3C418.1 111.5 407.9 104.7 407.9 89C407.9 72.6 422.4 61 442.9 61Z"/>
+        <path d="M503.6 42.8L516.5 40.3C520 39.6 522 41.3 522 44.7V61.5Q522 63 523.5 63H543.8Q548.5 63 548.5 67.7V77.7Q548.5 82.4 543.8 82.4H523.5Q522 82.4 522 83.9V122.3C522 131.4 526.3 135.3 534.5 135.3C537.5 135.3 540.7 134.7 543.8 133.9C547 133 548.9 134.2 549.5 137.4L551.1 146.2C551.6 148.9 550.2 150.9 547.8 151.9C543.1 153.9 537.4 155 530.1 155C509 155 499.5 145.1 499.5 124.3V83.9Q499.5 82.4 498 82.4H490.4Q485.8 82.4 485.8 77.7V67.7Q485.8 63 490.4 63H498Q499.5 63 499.5 61.5V48.2Q499.5 43.8 503.6 42.8Z"/>
+        <path d="M569.2 26H582.3Q587 26 587 30.7V123.7C587 132 589.7 135 597.5 135Q602 135 602 139.6V149Q602 153.3 598 154C596.3 154.4 594.4 154.6 592 154.6C573.3 154.6 564.5 146 564.5 126.5V30.7Q564.5 26 569.2 26Z"/>
+        <path fill-rule="evenodd" d="M654.2 61C681 61 695 74.4 695 99.3V148.3Q695 153 690.3 153H678.6Q673.9 153 673.9 148.3V142.6C667.9 150.3 657.9 155 645.5 155C625.8 155 612.5 143.8 612.5 126.5C612.5 107.3 628.2 96.9 652.5 96.9C659.6 96.9 666.1 97.4 672.9 98.9V97.1C672.9 85.7 665.2 79.9 652.9 79.9C644.2 79.9 636.7 82.2 629.3 86C626.3 87.5 624.3 86.8 622.7 84L618.8 76.4C617.3 73.7 618 71.4 620.7 69.8C630.5 64.1 641 61 654.2 61ZM673.1 113.8C667.2 112.6 660.7 111.7 654.5 111.7C641.3 111.7 634.4 116.4 634.4 125.1C634.4 132.9 640.6 137.6 650.2 137.6C662.7 137.6 673.1 129.7 673.1 118.5Z"/>
+        <path d="M717.7 63H729.9Q734.6 63 734.6 67.7V79.4C740.6 67.9 750.6 61.3 762.8 61.3C766.4 61.3 768.1 63.1 768.1 66.3V79.5C768.1 82.5 766.2 84.3 763.1 84.3C744.7 84.3 735.5 94 735.5 112.8V148.3Q735.5 153 730.8 153H717.7Q713 153 713 148.3V67.7Q713 63 717.7 63Z"/>
+        <path d="M786.2 26H799.3Q804 26 804 30.7V96.5L836.2 66.2Q839.8 63 844 63H860C864 63 865.3 66.6 862.1 69.8L830.4 101.8L864.5 146.5C867 149.7 865.4 153 861.5 153H845.5C842.1 153 839.7 151.9 837.6 149.1L815.3 116.5L804 127.2V148.3Q804 153 799.3 153H786.2Q781.5 153 781.5 148.3V30.7Q781.5 26 786.2 26Z"/>
+      </g>
+    </svg></a>
+  <a class="nav" href="#open" data-t="nav.open">How to open it</a>
+  <a class="nav" href="#questions" data-t="nav.questions">Questions</a>
+  <a class="nav" href="https://github.com/dirualv/listlark" data-t="nav.code">Code on GitHub</a>
+  <div class="langs" role="group" data-t-label="nav.language" aria-label="Language" hidden>
+    <button type="button" data-lang="en" lang="en" title="English">EN</button>
+    <button type="button" data-lang="de" lang="de" title="Deutsch">DE</button>
+    <button type="button" data-lang="es" lang="es" title="Español">ES</button>
+  </div>
+</div></header>
+
+<main id="top">
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1><span data-t="hero.title.1">Job hunting is a second job.</span> <span data-t="hero.title.2">Listlark does the boring half.</span></h1>
+      <p class="lead" data-t="hero.lead">It collects new openings from thousands of companies, many of them tech companies and startups, leaves out the ones that aren’t for you and keeps every application on track. It runs on your own computer, with no account.</p>
+      <div class="get" data-get>
+        <a class="cta" data-download href="https://github.com/dirualv/listlark/releases/latest/download/Listlark-macOS.dmg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg><span data-label>Download for Mac</span></a>
+        <p class="size" data-size>Free, about 30 MB. For macOS 11 or newer.</p>
+        <p class="also" data-also>Also for <a href="https://github.com/dirualv/listlark/releases/latest/download/Listlark-Windows.exe">Windows</a> and <a href="https://github.com/dirualv/listlark/releases/latest/download/Listlark-Linux.tar.gz">Linux</a></p>
+      </div>
+      <p class="get" data-phone data-t="hero.phone" hidden>Listlark runs on a computer. Open this page on yours to download it.</p>
+    </div>
+    <div class="window">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Listlark</span></div>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="img/summary-en-dark.webp" data-shot="summary"><img src="img/summary-en-light.webp" data-shot="summary" width="2200" height="1619" alt="Listlark’s first page: jobs to review with their fit, the job sites to open, the latest applications and a calendar of activity"></picture>
+    </div>
+  </div></section>
+
+  <section class="open" id="open"><div class="wrap">
+    <p class="started" role="status"><span id="started" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span data-t="open.started">Your download has started. When it’s done, follow these steps.</span></span></p>
+    <div class="pair">
+      <div>
+        <h2 data-t="open.title">Opening it the first time</h2>
+        <div class="seg" role="group" data-t-label="open.system" aria-label="Your computer" hidden>
+          <button type="button" data-os="mac">Mac</button><button type="button" data-os="windows">Windows</button><button type="button" data-os="linux">Linux</button>
+        </div>
+      </div>
+      <div class="soft">
+        <p data-t="open.why.mac" data-for="mac">Your Mac will warn you. Apple does that with every app that has no paid developer certificate, and Listlark doesn’t have one. It hasn’t found anything wrong: it just can’t tell who made it. The code is public, so anyone can check it. Only do this with a file you downloaded from this page.</p>
+        <p data-t="open.why.windows" data-for="windows">Windows will warn you. Microsoft does that with little-known programs that have no developer certificate, and Listlark is one of them. It hasn’t found anything wrong: it just can’t tell who made it. The code is public, so anyone can check it. Only do this with a file you downloaded from this page.</p>
+        <p data-t="open.why.linux" data-for="linux">There’s no warning on Linux. Unpack it in the folder where you want to keep it and open it once: it adds itself to your applications menu.</p>
+      </div>
+    </div>
+
+    <!-- The windows of each system, drawn: the button to press has a ring around it. What to do is in the text next to
+         each one, so a screen reader is not told about the drawings -->
+    <h3 data-no-script>Mac</h3>
+    <ol class="steps four" data-for="mac">
+      <li>
+        <div class="stage" aria-hidden="true"><div class="mac disk">
+          <div class="b"><i></i><i></i><i></i><span>Listlark</span></div>
+          <div class="in">
+            <div><div class="tile"><svg viewBox="0 0 250 176"><use href="#lark"/></svg></div>Listlark</div>
+            <svg class="arrow" viewBox="0 0 44 26"><path d="M3 13h37M30 4l10 9-10 9"/></svg>
+            <div><svg class="fold" viewBox="0 0 82 66"><use href="#folder"/></svg><span data-t="mac.applications">Applications</span></div>
+          </div>
+        </div></div>
+        <div class="do"><p data-t="steps.mac.1">Open the file you downloaded and <b>drag Listlark to Applications</b>.</p></div>
+      </li>
+      <li>
+        <div class="stage" aria-hidden="true"><div class="mac dlg">
+          <div class="tile"><svg viewBox="0 0 250 176"><use href="#lark"/></svg></div>
+          <b data-t="mac.not_opened">“Listlark” Not Opened</b><p data-t="mac.not_verified">Apple could not verify “Listlark” is free of malware that may harm your Mac or compromise your privacy.</p>
+          <div class="btn blue here" data-t="mac.done">Done</div><div class="btn" data-t="mac.trash">Move to Trash</div>
+        </div></div>
+        <div class="do"><p data-t="steps.mac.2">Open Listlark. When this warning appears, press <b>Done</b>.</p><p class="note" data-t="steps.mac.2.note">Not “Move to Trash”.</p></div>
+      </li>
+      <li>
+        <div class="stage" aria-hidden="true"><div class="mac sett">
+          <p data-t="mac.privacy">Privacy &amp; Security</p><b data-t="mac.security">Security</b>
+          <div class="row"><span data-t="mac.blocked">“Listlark” was blocked to protect your Mac.</span><div class="btn here" data-t="mac.anyway">Open Anyway</div></div>
+        </div></div>
+        <div class="do"><p data-t="steps.mac.3">Open System Settings, go to <b>Privacy &amp; Security</b>, scroll down and press <b>Open Anyway</b>.</p></div>
+      </li>
+      <li>
+        <div class="stage" aria-hidden="true"><div class="mac dlg">
+          <div class="tile"><svg viewBox="0 0 250 176"><use href="#lark"/></svg></div>
+          <b data-t="mac.open_it">Open “Listlark”?</b><p data-t="mac.not_verified">Apple could not verify “Listlark” is free of malware that may harm your Mac or compromise your privacy.</p>
+          <div class="btn here" data-t="mac.anyway">Open Anyway</div><div class="btn blue" data-t="mac.done">Done</div>
+        </div></div>
+        <div class="do"><p data-t="steps.mac.4">Press <b>Open Anyway</b> again and type your Mac’s password.</p><p class="note" data-t="steps.mac.4.note">It only asks this once.</p></div>
+      </li>
+    </ol>
+
+    <h3 data-no-script>Windows</h3>
+    <ol class="steps three" data-for="windows">
+      <li>
+        <div class="stage" aria-hidden="true"><div class="downloads">
+          <b data-t="win.downloads">Downloads</b>
+          <div class="file"><div class="tile"><svg viewBox="0 0 250 176"><use href="#lark"/></svg></div><div>Listlark-Windows.exe<br><u class="here" data-t="win.open_file">Open file</u></div></div>
+        </div></div>
+        <div class="do"><p data-t="steps.windows.1"><b>Open the file</b> you downloaded.</p><p class="note" data-t="steps.windows.1.note">If your browser holds it back, choose “Keep”.</p></div>
+      </li>
+      <li>
+        <div class="stage" aria-hidden="true"><div class="smart">
+          <b data-t="win.protected">Windows protected your PC</b><p data-t="win.prevented">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p><p><u class="here" data-t="win.more">More info</u></p>
+          <div class="btns"><span data-t="win.dont">Don’t run</span></div>
+        </div></div>
+        <div class="do"><p data-t="steps.windows.2">When this blue window appears, press <b>More info</b>.</p></div>
+      </li>
+      <li>
+        <div class="stage" aria-hidden="true"><div class="smart">
+          <b data-t="win.protected">Windows protected your PC</b><p data-t="win.prevented">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+          <p><span data-t="win.app">App:</span> Listlark-Windows.exe<br><span data-t="win.publisher">Publisher: Unknown publisher</span></p>
+          <div class="btns"><span class="here" data-t="win.run">Run anyway</span><span data-t="win.dont">Don’t run</span></div>
+        </div></div>
+        <div class="do"><p data-t="steps.windows.3">Now press <b>Run anyway</b>, and follow the installer.</p><p class="note" data-t="steps.windows.3.note">It doesn’t need an administrator.</p></div>
+      </li>
+    </ol>
+
+    <h3 data-no-script>Linux</h3>
+    <ol class="steps two" data-for="linux">
+      <li>
+        <div class="stage"><code class="term">tar xzf Listlark-Linux.tar.gz</code></div>
+        <div class="do"><p data-t="steps.linux.1"><b>Unpack it</b> in the folder where you downloaded it.</p></div>
+      </li>
+      <li>
+        <div class="stage"><code class="term">./Listlark/listlark</code></div>
+        <div class="do"><p data-t="steps.linux.2"><b>Open it</b> from that same folder.</p></div>
+      </li>
+    </ol>
+    <p class="after" data-t="open.after">After that, a short guide asks what you’re looking for, and Listlark starts finding jobs. The first search can take around ten minutes.</p>
+  </div></section>
+
+  <section class="what"><div class="wrap">
+    <div class="pair"><h2 data-t="why.title">Know why a job fits before you open it</h2><p class="soft" data-t="why.text">With AI on, every job comes with a score that explains itself, what the company is like to work for, and an estimated salary when the posting doesn’t give one.</p></div>
+    <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="img/why-en-dark.webp" data-shot="why"><img src="img/why-en-light.webp" data-shot="why" width="2200" height="902" loading="lazy" alt="An open job: why it’s a 96% fit, what the company is like and the estimated salary"></picture></div>
+    <div class="track">
+      <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="img/applications-en-dark.webp" data-shot="applications"><img src="img/applications-en-light.webp" data-shot="applications" width="2200" height="1375" loading="lazy" alt="The list of applications, with their status, days waiting, next step, location and salary"></picture></div>
+      <div><h2 data-t="track.title">Never lose track of an application</h2><p class="soft" data-t="track.text">Mark a job as applied, or paste its link. Listlark keeps the company, role, salary and date, shows how long you’ve been waiting and tells you when it’s time to follow up.</p></div>
+    </div>
+  </div></section>
+
+  <section class="needs"><div class="wrap">
+    <h2 data-t="needs.title">What works right away, and what needs something more</h2>
+    <div class="pair">
+      <div>
+        <h3 data-t="needs.now">From the first day, free</h3>
+        <ul>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span data-t="needs.now.1">New jobs from the job boards of thousands of companies</span></li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span data-t="needs.now.2">Filters by role, city, remote work, date and minimum salary</span></li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span data-t="needs.now.3">Your applications, with reminders and a calendar</span></li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span data-t="needs.now.4">Statistics and a weekly goal</span></li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span data-t="needs.now.5">English, German and Spanish</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-t="needs.more">If you want more</h3>
+        <dl>
+          <div><dt data-t="needs.more.1">Scores, companies and salaries</dt><dd><p data-t="needs.more.1.needs">A Claude or ChatGPT subscription, with Claude Code or Codex installed. It costs nothing extra.</p><p data-t="needs.more.1.or">Or an Anthropic key, paying for what you use.</p></dd></div>
+          <div><dt data-t="needs.more.2">Google and LinkedIn searches</dt><dd><p data-t="needs.more.2.needs">An Apify account. The free plan covers about 40 searches a month, and it asks for no card.</p></dd></div>
+          <div><dt data-t="needs.more.3">Employers’ replies, read for you</dt><dd><p data-t="needs.more.3.needs">One of those AIs and your mailbox. Outlook.com and Proton Mail can’t be read.</p></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="ask" id="questions"><div class="wrap pair">
+    <h2 data-t="ask.title">Questions</h2>
+    <div>
+      <details><summary><span data-t="ask.1">What does it cost?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></summary><p data-t="ask.1.answer">Nothing. Listlark is free and open source. You only pay if you choose an AI that charges for each use, and you see an estimate before scoring jobs.</p></details>
+      <details><summary><span data-t="ask.2">Does it apply for me?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></summary><p data-t="ask.2.answer">No. It finds, sorts and reminds. The applications are yours.</p></details>
+      <details><summary><span data-t="ask.3">Will it find jobs in my field?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></summary><p data-t="ask.3.answer">It’s made for jobs at tech companies and startups, in any role: engineering, product, design, sales, marketing, finance or HR. It brings very little from law firms, schools or the public sector.</p></details>
+      <details><summary><span data-t="ask.4">How do I close it?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></summary><p data-t="ask.4.answer">Closing the window leaves it running until you log out. To quit it, go to Settings, then General. There you can also have it start with your computer.</p></details>
+      <details><summary><span data-t="ask.5">How do I update it?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></summary><p data-t="ask.5.answer">Download the new version and open it. Your data stays where it is.</p></details>
+      <details><summary><span data-t="ask.6">Has it been tried on Windows and Linux?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></summary><p data-t="ask.6.answer">It was made on a Mac and is used there every day. On Windows and Linux it’s tried automatically with every version, but few people have used it yet. If you do, say how it went.</p></details>
+    </div>
+  </div></section>
+</main>
+
+<div class="end"><div class="wrap">
+  <div class="cols">
+    <div><h2 data-t="end.title">Your job search stays on your computer.</h2><p data-t="end.text">Your applications, notes and CV are kept in your own user folder. Listlark has no servers and doesn’t know who uses it, and this page doesn’t track you either. If you turn on AI, your CV and the jobs go to the one you choose.</p></div>
+    <div data-get>
+      <a class="cta" data-download href="https://github.com/dirualv/listlark/releases/latest/download/Listlark-macOS.dmg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg><span data-label>Download for Mac</span></a>
+      <p class="size" data-size>Free, about 30 MB. For macOS 11 or newer.</p>
+    </div>
+  </div>
+  <footer>
+    <span data-t="end.free">Free and open source</span>
+    <a href="https://github.com/dirualv/listlark" data-t="nav.code">Code on GitHub</a>
+    <a href="https://github.com/dirualv/listlark/issues" data-t="end.tell">Say how it went</a>
+    <a href="https://github.com/dirualv/listlark/blob/main/LICENSE" data-t="end.license">MIT license</a>
+  </footer>
+</div></div>
+
+</body>
+</html>

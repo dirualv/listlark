@@ -23,6 +23,16 @@
 !/packaging/icons/
 !/packaging/icons/icon.icns
 !/packaging/icons/icon.ico
+!/site/
+/site/**
+!/site/index.html
+!/site/page.css
+!/site/page.js
+!/site/texts.js
+!/site/favicon.svg
+!/site/img/
+!/site/img/*-??-light.webp
+!/site/img/*-??-dark.webp
 !/README.md
 !/README.??.md
 !/LICENSE

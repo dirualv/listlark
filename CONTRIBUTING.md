@@ -19,7 +19,7 @@ Write them in English, as an order, saying what changes for whoever uses it: "Sh
 
 - **Privacy comes first.** Settings, keys and data live in the user's data folder, never in the repository. People, companies and addresses in tests and screenshots are invented.
 - **Nothing to install.** The server uses only Python's standard library (`pypdf` and `anthropic` are optional), and the page is plain JavaScript with no build step.
-- **Three systems, three languages.** It has to work on macOS, Windows and Linux, and text people read goes in `web/js/i18n`, in English, German and Spanish.
+- **Three systems, three languages.** It has to work on macOS, Windows and Linux, and text people read goes in `web/js/i18n` (in `site/texts.js` for the download page), in English, German and Spanish.
 
 How to run it and its tests is in the [README](README.md#development).
 

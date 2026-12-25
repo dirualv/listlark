@@ -1,4 +1,4 @@
-// The tests of the page's own code (web/js), for whoever develops it. They need Node 22.7 or later and nothing else:
+// The tests of the page's own code (web/js) and of the download page (site/), for whoever develops them. They need Node 22.7 or later and nothing else:
 //
 //     node --test tests/js/
 //

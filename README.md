@@ -14,6 +14,8 @@ and keeps every application on track. It runs on your own computer: no account, 
 <a href="https://github.com/dirualv/listlark/releases/latest/download/Listlark-Windows.exe"><img src="https://img.shields.io/badge/Download_for-Windows-286ebc?style=for-the-badge" alt="Download for Windows"></a>
 <a href="https://github.com/dirualv/listlark/releases/latest/download/Listlark-Linux.tar.gz"><img src="https://img.shields.io/badge/Download_for-Linux-286ebc?style=for-the-badge&logo=linux&logoColor=white" alt="Download for Linux"></a>
 
+**First time installing something like this? [The download page](https://dirualv.github.io/listlark/) shows each step.**
+
 <a href="#quick-start"><img src="https://img.shields.io/badge/runs_on-your_own_computer-286ebc" alt="Runs on your own computer"></a>
 <a href="#features"><img src="https://img.shields.io/badge/speaks-English_%C2%B7_Deutsch_%C2%B7_Espa%C3%B1ol-286ebc" alt="In English, German and Spanish"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-286ebc" alt="MIT license"></a>
@@ -47,7 +49,7 @@ A short guide asks what you're looking for. At the end, press **Find jobs now**.
 > - **macOS**: close the warning, open System Settings › Privacy & Security, scroll down, press **Open Anyway** next to Listlark and type your password.
 > - **Windows**: press **More info**, then **Run anyway**.
 >
-> Only do this with a file you downloaded from this page. If you'd rather not, [run it from the code](#run-it-from-the-code).
+> The [download page](https://dirualv.github.io/listlark/) shows these steps with pictures, in English, German and Spanish. Only do this with a file you downloaded from there or from here. If you'd rather not, [run it from the code](#run-it-from-the-code).
 
 Listlark opens in a window of its own if you have Chrome, Edge, Brave, Vivaldi or Chromium. Otherwise it opens in a tab of your usual browser.
 
@@ -205,6 +207,7 @@ The server uses only Python's standard library, and the page is plain JavaScript
 listlark/   the server: job sources, sync, AI, mail and schedule
 web/        the page, with its languages in web/js/i18n
 packaging/  what makes the downloads for macOS, Windows and Linux
+site/       the download page, https://dirualv.github.io/listlark/
 tests/      the server's tests, and the page's in tests/js
 ```
 
