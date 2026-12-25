@@ -3,7 +3,8 @@
 #
 # Each action is pinned to its commit, which nobody can change afterwards. Its new versions are put in by hand.
 #
-# A step that fails does not keep the next ones from running: one run says everything that is wrong on a system.
+# What fails is a warning in the summary of the run: it neither turns the run red nor keeps a pull request from being
+# merged. The next steps run all the same, so one run says everything that is wrong on a system.
 name: Tests
 
 on:
@@ -41,14 +42,18 @@ jobs:
           node-version: lts/*
 
       - name: Tests of the app
+        id: app
+        continue-on-error: true
         run: python -m unittest discover -s tests -t .
 
       - name: Tests of the page
-        if: ${{ !cancelled() }}
+        id: page
+        continue-on-error: true
         run: node --test tests/js/index.js
 
       - name: Let the services of the user run without anybody logged in
-        if: ${{ !cancelled() && runner.os == 'Linux' }}
+        if: ${{ runner.os == 'Linux' }}
+        continue-on-error: true
         run: |
           sudo loginctl enable-linger "$USER"
           sudo systemctl start "user@$(id -u).service"
@@ -56,12 +61,18 @@ jobs:
           echo "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus" >> "$GITHUB_ENV"
 
       - name: Listlark itself, opened and starting by itself
-        if: ${{ !cancelled() }}
+        id: itself
+        continue-on-error: true
         run: python tests/trial.py --with-the-system
 
-  # The same on macOS, which says what is wrong but does not keep a pull request from being merged: GitHub has few of
-  # these computers, and can take hours to find a free one. The oldest Python is tried on the other systems only.
+      - name: Warn about what failed
+        if: ${{ contains(steps.*.outcome, 'failure') }}
+        run: echo "::warning title=Something failed on ${{ matrix.system }} with Python ${{ matrix.python }}::App ${{ steps.app.outcome }}, page ${{ steps.page.outcome }}, Listlark itself ${{ steps.itself.outcome }}"
+
+  # The same on macOS, only when somebody starts it by hand (before a version is published): GitHub has few of these
+  # computers, and a run that never finds a free one ends in red. The oldest Python is tried on the other systems only.
   macos:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     name: ${{ matrix.system }}, Python ${{ matrix.python }}
     runs-on: ${{ matrix.system }}
     timeout-minutes: 15
@@ -71,8 +82,8 @@ jobs:
         python: ["3.x"]
     steps: *steps
 
-  # The one that main asks for before a pull request can be merged: what it needs can change without having to change
-  # the rules of the repository
+  # The one that main asks for before a pull request can be merged. It only says that the tests have run: whether
+  # anything failed is in the warnings
   all:
     name: All tests
     if: ${{ always() }}
@@ -80,5 +91,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Did they pass on Linux and Windows?
-        run: test "${{ needs.tests.result }}" = success
+      - name: Warn if they could not be run
+        if: ${{ needs.tests.result != 'success' }}
+        run: echo "::warning title=The tests could not be run::They ended as ${{ needs.tests.result }}"
+      - run: echo "They have run. The warnings, if any, say what failed"

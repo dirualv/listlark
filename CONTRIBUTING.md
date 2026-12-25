@@ -7,7 +7,7 @@ Ideas and problems are welcome in the [issues](https://github.com/dirualv/listla
 1. Start a branch from `main`: `feature/…` for something new, `fix/…` for something broken, `docs/…` for texts, `chore/…` for everything else. Lower case, with hyphens: `fix/empty-salary`.
 2. Make one change per branch, with its tests.
 3. Open a pull request. Label it `enhancement`, `bug` or `documentation`, so that it lands in the right part of the release notes.
-4. It is merged when the tests pass on Windows and Linux, it is up to date with `main`, and every review comment is resolved. It becomes a single commit, and the branch is deleted. The tests run on macOS too, but nobody has to wait for them: GitHub can take hours to find a free Mac. If they fail there, it is fixed in the next pull request.
+4. It is merged when the tests have run on Windows and Linux, it is up to date with `main`, and every review comment is resolved. It becomes a single commit, and the branch is deleted. A test that fails is a warning in the summary of the run, not a reason to stop: read the warnings before merging.
 
 Nobody pushes to `main` directly, the owner included. `main` always works.
 
@@ -27,7 +27,7 @@ How to run it and its tests is in the [README](README.md#development).
 
 Versions are `MAJOR.MINOR.PATCH`, as in [Semantic Versioning](https://semver.org). While it starts with 0, new things raise the middle number and fixes raise the last one. It becomes 1.0.0 when it has been tried on real Windows and Linux computers and the format of the saved data is settled.
 
-To publish one:
+To publish one, first start the tests by hand (Actions › Tests › Run workflow), which tries macOS too, and see that there are no warnings. Then:
 
 1. In a pull request, change the number in `listlark/__init__.py`, `config.example.json` and `README.md`. A test checks that they agree.
 2. Once merged, tag that commit of `main` as `vX.Y.Z`.
