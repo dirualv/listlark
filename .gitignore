@@ -12,9 +12,13 @@
 /.github/**
 !/.github/**/
 !/.github/**/*.yml
+!/.github/pull_request_template.md
 !/README.md
 !/README.??.md
 !/LICENSE
+!/CONTRIBUTING.md
+!/SECURITY.md
+!/AGENTS.md
 !/docs/
 /docs/**
 !/docs/images/
