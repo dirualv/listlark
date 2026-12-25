@@ -7,7 +7,7 @@ Ideas and problems are welcome in the [issues](https://github.com/dirualv/listla
 1. Start a branch from `main`: `feature/…` for something new, `fix/…` for something broken, `docs/…` for texts, `chore/…` for everything else. Lower case, with hyphens: `fix/empty-salary`.
 2. Make one change per branch, with its tests.
 3. Open a pull request. Label it `enhancement`, `bug` or `documentation`, so that it lands in the right part of the release notes.
-4. It is merged when the tests pass on macOS, Windows and Linux, it is up to date with `main`, and every review comment is resolved. It becomes a single commit, and the branch is deleted.
+4. It is merged when the tests pass on Windows and Linux, it is up to date with `main`, and every review comment is resolved. It becomes a single commit, and the branch is deleted. The tests run on macOS too, but nobody has to wait for them: GitHub can take hours to find a free Mac. If they fail there, it is fixed in the next pull request.
 
 Nobody pushes to `main` directly, the owner included. `main` always works.
 

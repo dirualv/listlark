@@ -27,12 +27,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        system: [ubuntu-latest, windows-latest, macos-latest]
+        system: [ubuntu-latest, windows-latest]
         python: ["3.11", "3.x"]             # the oldest one Listlark runs with, and the newest there is
-        exclude:
-          - system: macos-latest            # the dearest system by far, and the oldest Python is tried on the others
-            python: "3.11"
-    steps:
+    steps: &steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -62,8 +59,20 @@ jobs:
         if: ${{ !cancelled() }}
         run: python tests/trial.py --with-the-system
 
-  # The one that main asks for before a pull request can be merged: the list of systems above can change without
-  # having to change the rules of the repository
+  # The same on macOS, which says what is wrong but does not keep a pull request from being merged: GitHub has few of
+  # these computers, and can take hours to find a free one. The oldest Python is tried on the other systems only.
+  macos:
+    name: ${{ matrix.system }}, Python ${{ matrix.python }}
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        system: [macos-latest]
+        python: ["3.x"]
+    steps: *steps
+
+  # The one that main asks for before a pull request can be merged: what it needs can change without having to change
+  # the rules of the repository
   all:
     name: All tests
     if: ${{ always() }}
@@ -71,5 +80,5 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Did they pass on every system?
+      - name: Did they pass on Linux and Windows?
         run: test "${{ needs.tests.result }}" = success
