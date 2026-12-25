@@ -14,7 +14,7 @@ and keeps every application on track. It runs on your own computer: no account, 
 <a href="https://github.com/dirualv/listlark/releases/latest/download/Listlark-Windows.exe"><img src="https://img.shields.io/badge/Download_for-Windows-286ebc?style=for-the-badge" alt="Download for Windows"></a>
 <a href="https://github.com/dirualv/listlark/releases/latest/download/Listlark-Linux.tar.gz"><img src="https://img.shields.io/badge/Download_for-Linux-286ebc?style=for-the-badge&logo=linux&logoColor=white" alt="Download for Linux"></a>
 
-**First time installing something like this? [The download page](https://dirualv.github.io/listlark/) shows each step.**
+**First time installing something like this? [The download page](https://dirualv.github.io/listlark/?lang=en) shows each step.**
 
 <a href="#quick-start"><img src="https://img.shields.io/badge/runs_on-your_own_computer-286ebc" alt="Runs on your own computer"></a>
 <a href="#features"><img src="https://img.shields.io/badge/speaks-English_%C2%B7_Deutsch_%C2%B7_Espa%C3%B1ol-286ebc" alt="In English, German and Spanish"></a>
@@ -33,27 +33,9 @@ and keeps every application on track. It runs on your own computer: no account, 
 
 ## Quick start
 
-Download it, open it, and that's all: there's nothing else to install.
+### Easy install
 
-| On | Get | Then |
-|---|---|---|
-| **macOS** 11 or newer | [Listlark-macOS.dmg](https://github.com/dirualv/listlark/releases/latest/download/Listlark-macOS.dmg) | Open it, and drag Listlark to Applications |
-| **Windows** 10 or 11 | [Listlark-Windows.exe](https://github.com/dirualv/listlark/releases/latest/download/Listlark-Windows.exe) | Run it. It doesn't need an administrator |
-| **Linux** (x86-64) | [Listlark-Linux.tar.gz](https://github.com/dirualv/listlark/releases/latest/download/Listlark-Linux.tar.gz) | Unpack it and run `./Listlark/listlark`, which adds it to your applications menu |
-
-A short guide asks what you're looking for. At the end, press **Find jobs now**. It can take around ten minutes, and you can keep using Listlark in the meantime.
-
-> [!IMPORTANT]
-> **The first time, your computer will warn you.** Listlark isn't signed with a paid developer certificate, so macOS and Windows can't tell who made it. To open it anyway:
->
-> - **macOS**: close the warning, open System Settings › Privacy & Security, scroll down, press **Open Anyway** next to Listlark and type your password.
-> - **Windows**: press **More info**, then **Run anyway**.
->
-> The [download page](https://dirualv.github.io/listlark/) shows these steps with pictures, in English, German and Spanish. Only do this with a file you downloaded from there or from here. If you'd rather not, [run it from the code](#run-it-from-the-code).
-
-Listlark opens in a window of its own if you have Chrome, Edge, Brave, Vivaldi or Chromium. Otherwise it opens in a tab of your usual browser.
-
-Closing the window doesn't stop it: it keeps running in the background until you log out. In **Settings › General** you can quit it, or have it **start with your computer** so it finds new jobs without you opening it. To update, download the new version and open it; your data stays where it is.
+**[Download Listlark from its page](https://dirualv.github.io/listlark/?lang=en)**, which shows you how to open it, step by step. There's nothing else to install.
 
 ### Run it from the code
 
