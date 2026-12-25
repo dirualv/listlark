@@ -73,7 +73,7 @@ jobs:
   # computers, and a run that never finds a free one ends in red. The oldest Python is tried on the other systems only.
   macos:
     if: ${{ github.event_name == 'workflow_dispatch' }}
-    name: ${{ matrix.system }}, Python ${{ matrix.python }}
+    name: macos-latest, Python 3.x          # written out: GitHub does not fill it in when the job is skipped
     runs-on: ${{ matrix.system }}
     timeout-minutes: 15
     strategy:
