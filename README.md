@@ -10,12 +10,6 @@ For anyone looking for a job at a tech company or a startup, whatever the role.<
 It collects new openings from thousands of company job boards, shows you which ones fit and why,<br>
 and keeps every application on track. It runs on your own computer: no account, no cloud, no tracking.
 
-<a href="https://github.com/dirualv/listlark/releases/latest/download/Listlark-macOS.dmg"><img src="https://img.shields.io/badge/Download_for-macOS-286ebc?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS"></a>
-<a href="https://github.com/dirualv/listlark/releases/latest/download/Listlark-Windows.exe"><img src="https://img.shields.io/badge/Download_for-Windows-286ebc?style=for-the-badge" alt="Download for Windows"></a>
-<a href="https://github.com/dirualv/listlark/releases/latest/download/Listlark-Linux.tar.gz"><img src="https://img.shields.io/badge/Download_for-Linux-286ebc?style=for-the-badge&logo=linux&logoColor=white" alt="Download for Linux"></a>
-
-**First time installing something like this? [The download page](https://dirualv.github.io/listlark/?lang=en) shows each step.**
-
 <a href="#quick-start"><img src="https://img.shields.io/badge/runs_on-your_own_computer-286ebc" alt="Runs on your own computer"></a>
 <a href="#features"><img src="https://img.shields.io/badge/speaks-English_%C2%B7_Deutsch_%C2%B7_Espa%C3%B1ol-286ebc" alt="In English, German and Spanish"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-286ebc" alt="MIT license"></a>
@@ -35,7 +29,11 @@ and keeps every application on track. It runs on your own computer: no account, 
 
 ### Easy install
 
-**[Download Listlark from its page](https://dirualv.github.io/listlark/?lang=en)**, which shows you how to open it, step by step. There's nothing else to install.
+<a href="https://github.com/dirualv/listlark/releases/latest/download/Listlark-macOS.dmg"><img src="https://img.shields.io/badge/Download_for-macOS-286ebc?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS"></a>
+<a href="https://github.com/dirualv/listlark/releases/latest/download/Listlark-Windows.exe"><img src="https://img.shields.io/badge/Download_for-Windows-286ebc?style=for-the-badge" alt="Download for Windows"></a>
+<a href="https://github.com/dirualv/listlark/releases/latest/download/Listlark-Linux.tar.gz"><img src="https://img.shields.io/badge/Download_for-Linux-286ebc?style=for-the-badge&logo=linux&logoColor=white" alt="Download for Linux"></a>
+
+There's nothing else to install. **[The download page](https://dirualv.github.io/listlark/?lang=en)** shows how to open it the first time, step by step.
 
 ### Run it from the code
 
