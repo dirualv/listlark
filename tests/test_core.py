@@ -1191,12 +1191,12 @@ class RepositoryTest(DataDirCase):
         # What the repository is meant to hold besides the app is not caught by that
         expected = ["README.md", "README.de.md", "README.es.md", "LICENSE", "CONTRIBUTING.md", "SECURITY.md",
                     "AGENTS.md", "pyproject.toml", ".github/workflows/tests.yml", ".github/release.yml",
-                    ".github/renovate.json5", ".github/pull_request_template.md", "docs/images/summary-light.webp",
+                    ".github/pull_request_template.md", "docs/images/summary-light.webp",
                     "docs/images/keyboard-dark.gif", "docs/images/logo.svg"]
         self.assertEqual(self.ignored(expected), [])
         # … and nothing else gets in under their names or in their folder
         near = ["README-private.md", "README_notes.md", "README.md.bak", ".github/private-notes.md",
-                "AGENTS.local.md", "CONTRIBUTING.txt", ".github/renovate.json5.bak", ".github/other.json5",
+                "AGENTS.local.md", "CONTRIBUTING.txt", ".github/other.json5",
                 ".github/workflows/notes.txt", ".github/secrets.json", "docs/summary-light.webp",
                 "docs/images/notes.md", "docs/images/screenshot.png", "docs/images/photo.jpg", "docs/images/cv.webp",
                 "docs/images/mine/summary.webp", "docs/images/tracking-applications.svg"]

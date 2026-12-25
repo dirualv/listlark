@@ -1,6 +1,8 @@
 # Every change is tried on the three systems: first the tests of the app and of its page, and then Listlark itself,
 # opened with the launcher that people open and installed so that it starts by itself (tests/trial.py).
 #
+# Each action is pinned to its commit, which nobody can change afterwards. Its new versions are put in by hand.
+#
 # A step that fails does not keep the next ones from running: one run says everything that is wrong on a system.
 name: Tests
 

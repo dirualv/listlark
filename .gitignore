@@ -12,7 +12,6 @@
 /.github/**
 !/.github/**/
 !/.github/**/*.yml
-!/.github/renovate.json5
 !/.github/pull_request_template.md
 !/README.md
 !/README.??.md
